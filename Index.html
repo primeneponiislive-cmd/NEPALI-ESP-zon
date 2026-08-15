@@ -1,0 +1,2553 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEPALI ESP ZONE — Free Fire eSports Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B0D12;
+  --bg-panel:#12151C;
+  --bg-panel-alt:#181C26;
+  --border:rgba(255,255,255,0.08);
+  --fire:#FF4B2B;
+  --fire-dim:#7a2716;
+  --gold:#F2B705;
+  --cyan:#00E0B8;
+  --danger:#E63946;
+  --text:#F1F3F6;
+  --text-dim:#8A93A6;
+  --text-faint:#565E70;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh;}
+h1,h2,h3,h4,.brand,.hud-label,button,.tab,.step-label{font-family:'Rajdhani',sans-serif;letter-spacing:.02em;}
+a{color:inherit;}
+.hidden{display:none !important;}
+img{max-width:100%;display:block;}
+input,textarea,select{
+  width:100%;background:var(--bg);border:1px solid var(--border);color:var(--text);
+  padding:10px 12px;border-radius:4px;font-family:'Inter',sans-serif;font-size:14px;outline:none;
+}
+input:focus,textarea:focus,select:focus{border-color:var(--fire);box-shadow:0 0 0 2px rgba(255,75,43,.15);}
+label{display:block;font-size:12px;color:var(--text-dim);margin-bottom:6px;text-transform:uppercase;letter-spacing:.08em;}
+.field{margin-bottom:14px;}
+textarea{resize:vertical;min-height:70px;}
+
+/* ---------- layout shell ---------- */
+.topbar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  padding:14px 28px;background:rgba(11,13,18,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px;cursor:pointer;}
+.brand .flame{color:var(--fire);font-size:24px;filter:drop-shadow(0 0 6px rgba(255,75,43,.6));}
+.brand small{display:block;font-family:'Inter';font-weight:500;font-size:10px;color:var(--text-faint);letter-spacing:.15em;}
+.nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end;}
+@media(max-width:900px){.topbar{flex-direction:column;align-items:flex-start;gap:10px;} .nav{justify-content:flex-start;}}
+.nav-link{
+  padding:8px 14px;border-radius:3px;font-size:14px;font-weight:600;color:var(--text-dim);cursor:pointer;
+  border:1px solid transparent;position:relative;
+}
+.nav-link:hover{color:var(--text);}
+.nav-link.active{color:var(--fire);}
+.badge{
+  position:absolute;top:1px;right:2px;background:var(--fire);color:#fff;font-size:9px;line-height:1;
+  padding:2px 4px;border-radius:8px;font-family:'Inter';
+}
+.btn{
+  cursor:pointer;border:none;padding:10px 20px;border-radius:3px;font-weight:700;font-size:14px;
+  font-family:'Rajdhani',sans-serif;letter-spacing:.03em;transition:transform .12s ease, box-shadow .12s ease;
+}
+.btn:active{transform:scale(.97);}
+.btn-fire{background:linear-gradient(135deg,var(--fire),#c73412);color:#fff;box-shadow:0 4px 14px rgba(255,75,43,.25);}
+.btn-fire:hover{box-shadow:0 6px 20px rgba(255,75,43,.4);}
+.btn-ghost{background:transparent;border:1px solid var(--border);color:var(--text);}
+.btn-ghost:hover{border-color:var(--fire);color:var(--fire);}
+.btn-sm{padding:6px 12px;font-size:12px;}
+.btn-danger{background:var(--danger);color:#fff;}
+.btn-cyan{background:transparent;border:1px solid var(--cyan);color:var(--cyan);}
+
+main{max-width:1180px;margin:0 auto;padding:32px 24px 80px;}
+.view{animation:fadeIn .25s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+/* ---------- landing / hero ---------- */
+.hero{
+  min-height:78vh;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
+  position:relative;overflow:hidden;padding:40px 12px;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 80% 20%, rgba(255,75,43,.18), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 10% 80%, rgba(0,224,184,.10), transparent 60%);
+  pointer-events:none;
+}
+.topup-banner{
+  background:linear-gradient(90deg,var(--fire),var(--gold),var(--fire));
+  background-size:200% 100%;animation:bannerShift 6s linear infinite;
+  color:#0B0D12;text-align:center;font-family:'Rajdhani',sans-serif;font-weight:700;
+  font-size:clamp(16px,2.6vw,26px);letter-spacing:.04em;padding:12px 10px;text-transform:uppercase;
+  border-bottom:2px solid var(--fire);
+}
+@keyframes bannerShift{0%{background-position:0% 0;}100%{background-position:200% 0;}}
+.hero-eyebrow{color:var(--fire);font-weight:700;letter-spacing:.25em;font-size:12px;text-transform:uppercase;margin-bottom:18px;}
+.hero h1{font-size:clamp(40px,7vw,84px);font-weight:700;line-height:.95;text-transform:uppercase;z-index:1;}
+.hero h1 span{color:var(--fire);text-shadow:0 0 30px rgba(255,75,43,.5);}
+.hero p{max-width:520px;color:var(--text-dim);font-size:16px;margin:20px 0 30px;z-index:1;line-height:1.6;}
+.hero-actions{display:flex;gap:14px;z-index:1;}
+.hero-stats{display:flex;gap:36px;margin-top:56px;z-index:1;}
+.hero-stats div{border-left:2px solid var(--fire);padding-left:12px;}
+.hero-stats b{font-size:26px;display:block;font-family:'Rajdhani';}
+.hero-stats span{font-size:11px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.1em;}
+
+/* ---------- panels / cards ---------- */
+.hud-panel{
+  background:var(--bg-panel);border:1px solid var(--border);position:relative;padding:22px;
+  clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));
+}
+.hud-panel::before{
+  content:"";position:absolute;top:0;right:0;width:16px;height:16px;
+  background:linear-gradient(135deg,transparent 50%,var(--fire) 50%);opacity:.5;
+}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
+.section-head h2{font-size:22px;text-transform:uppercase;}
+.section-head .hud-label{color:var(--fire);font-size:12px;letter-spacing:.15em;text-transform:uppercase;margin-bottom:2px;display:block;}
+.grid{display:grid;gap:16px;}
+.grid-2{grid-template-columns:1fr 1fr;}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.grid-4{grid-template-columns:repeat(4,1fr);}
+@media(max-width:820px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr;}}
+
+.avatar{border-radius:4px;object-fit:cover;background:var(--bg-panel-alt);flex-shrink:0;}
+.role-tag{
+  display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:3px 9px;
+  border-radius:2px;text-transform:uppercase;letter-spacing:.06em;
+}
+.role-Rusher{background:rgba(255,75,43,.15);color:var(--fire);}
+.role-Sniper{background:rgba(0,224,184,.15);color:var(--cyan);}
+.role-IGL{background:rgba(242,183,5,.15);color:var(--gold);}
+.role-Support{background:rgba(138,147,166,.2);color:var(--text-dim);}
+
+.player-card{display:flex;gap:14px;padding:14px;background:var(--bg-panel-alt);border:1px solid var(--border);border-radius:4px;cursor:pointer;transition:border-color .15s;}
+.player-card:hover{border-color:var(--fire);}
+.player-card .avatar{width:56px;height:56px;}
+.pc-name{font-weight:700;font-size:15px;}
+.pc-sub{font-size:12px;color:var(--text-faint);margin-top:2px;}
+
+.team-card{padding:16px;background:var(--bg-panel-alt);border:1px solid var(--border);border-radius:4px;cursor:pointer;transition:border-color .15s;}
+.team-card:hover{border-color:var(--gold);}
+.team-card .avatar{width:48px;height:48px;}
+.team-top{display:flex;gap:12px;align-items:center;margin-bottom:10px;}
+.team-name{font-weight:700;font-size:16px;}
+.team-meta{font-size:11px;color:var(--text-faint);}
+
+.empty{padding:40px 20px;text-align:center;color:var(--text-faint);border:1px dashed var(--border);border-radius:6px;}
+.empty b{display:block;color:var(--text-dim);font-size:15px;margin-bottom:6px;}
+
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin-bottom:20px;}
+.tab{padding:10px 16px;cursor:pointer;color:var(--text-dim);font-weight:600;font-size:14px;border-bottom:2px solid transparent;}
+.tab.active{color:var(--fire);border-color:var(--fire);}
+
+/* forms / modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:100;padding:20px;}
+.modal{background:var(--bg-panel);border:1px solid var(--border);border-radius:6px;padding:26px;max-width:480px;width:100%;max-height:86vh;overflow-y:auto;}
+.modal h3{margin-bottom:16px;font-size:20px;text-transform:uppercase;}
+.modal-close{position:absolute;top:14px;right:16px;cursor:pointer;color:var(--text-faint);font-size:20px;}
+
+.step-indicator{display:flex;gap:8px;margin-bottom:22px;}
+.step-dot{flex:1;height:3px;background:var(--border);border-radius:2px;}
+.step-dot.active{background:var(--fire);}
+.step-label{font-size:12px;color:var(--fire);letter-spacing:.15em;text-transform:uppercase;margin-bottom:10px;}
+
+.msg-thread-list{display:flex;flex-direction:column;gap:2px;}
+.thread-item{padding:12px;border-radius:4px;cursor:pointer;border:1px solid transparent;}
+.thread-item:hover,.thread-item.active{background:var(--bg-panel-alt);border-color:var(--border);}
+.thread-item .tn{font-weight:700;font-size:14px;}
+.thread-item .tp{font-size:12px;color:var(--text-faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px;}
+.chat-window{display:flex;flex-direction:column;height:520px;background:var(--bg-panel-alt);border:1px solid var(--border);border-radius:4px;}
+.chat-messages{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;}
+.bubble{max-width:70%;padding:9px 13px;border-radius:10px;font-size:14px;line-height:1.4;}
+.bubble.me{align-self:flex-end;background:var(--fire);color:#fff;border-bottom-right-radius:2px;}
+.bubble.them{align-self:flex-start;background:var(--bg-panel);border:1px solid var(--border);border-bottom-left-radius:2px;}
+.bubble .ts{display:block;font-size:10px;opacity:.6;margin-top:3px;}
+.chat-input{display:flex;gap:8px;padding:12px;border-top:1px solid var(--border);}
+
+.notif-item{display:flex;gap:12px;padding:14px;border-bottom:1px solid var(--border);}
+.notif-item.unread{background:rgba(255,75,43,.05);}
+.notif-dot{width:8px;height:8px;border-radius:50%;background:var(--fire);margin-top:6px;flex-shrink:0;}
+.notif-dot.read{background:transparent;}
+.notif-text{font-size:14px;}
+.notif-time{font-size:11px;color:var(--text-faint);margin-top:3px;}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--bg-panel);border:1px solid var(--fire);
+  padding:12px 22px;border-radius:4px;font-size:14px;z-index:200;box-shadow:0 8px 24px rgba(0,0,0,.4);}
+
+.profile-header{display:flex;gap:22px;align-items:flex-start;margin-bottom:24px;flex-wrap:wrap;}
+.profile-header .avatar{width:100px;height:100px;}
+.profile-header h2{font-size:26px;text-transform:uppercase;}
+.pill-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;}
+.stat-mini{background:var(--bg-panel-alt);border:1px solid var(--border);padding:8px 12px;border-radius:4px;text-align:center;min-width:80px;}
+.stat-mini b{display:block;font-size:18px;}
+.stat-mini span{font-size:10px;color:var(--text-faint);text-transform:uppercase;}
+.social-row a{display:inline-block;margin-right:12px;color:var(--cyan);font-size:13px;text-decoration:none;}
+.divider{height:1px;background:var(--border);margin:22px 0;}
+.roster-row{display:flex;align-items:center;justify-content:space-between;padding:10px;border-bottom:1px solid var(--border);}
+.roster-row .avatar{width:36px;height:36px;}
+.achlist{list-style:none;}
+.achlist li{padding:8px 0;border-bottom:1px solid var(--border);font-size:14px;display:flex;justify-content:space-between;align-items:center;}
+footer{text-align:center;padding:30px;color:var(--text-faint);font-size:12px;border-top:1px solid var(--border);margin-top:40px;}
+.small-note{font-size:11px;color:var(--text-faint);margin-top:8px;line-height:1.5;}
+::-webkit-scrollbar{width:8px;height:8px;}
+::-webkit-scrollbar-thumb{background:var(--bg-panel-alt);border-radius:4px;}
+
+/* ============================================================
+   ZYRTEC TOPUP CENTER — dedicated page styles (scoped, .zt-*)
+   ============================================================ */
+.zt-page{
+  --zt-black:#07030F; --zt-bg:#0D0518; --zt-panel:#150A26; --zt-panel-alt:#1B0E30;
+  --zt-purple:#8B5CF6; --zt-violet:#A855F7; --zt-neon:#C084FC; --zt-pink:#E879F9;
+  --zt-border:rgba(168,85,247,.25); --zt-text-dim:#B8A9D9; --zt-text-faint:#7C6C99;
+  background:
+    radial-gradient(ellipse 70% 45% at 15% 0%, rgba(139,92,246,.22), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 90% 15%, rgba(232,121,249,.14), transparent 60%),
+    linear-gradient(180deg,var(--zt-black),var(--zt-bg) 30%,var(--zt-black));
+  margin:-32px -24px -80px; padding:0 0 60px; color:#F2ECFB; overflow:hidden; position:relative;
+}
+.zt-page *{box-sizing:border-box;}
+.zt-inner{max-width:1180px;margin:0 auto;padding:0 24px;position:relative;z-index:1;}
+.zt-himal{position:absolute;left:0;right:0;bottom:0;height:140px;opacity:.35;z-index:0;pointer-events:none;}
+.zt-hero{
+  text-align:center;padding:56px 20px 40px;position:relative;border-bottom:1px solid var(--zt-border);
+}
+.zt-flag{font-size:26px;vertical-align:middle;margin:0 8px;filter:drop-shadow(0 0 8px rgba(220,40,40,.5));}
+.zt-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;color:var(--zt-neon);font-weight:700;letter-spacing:.2em;
+  font-size:11px;text-transform:uppercase;border:1px solid var(--zt-border);padding:6px 16px;border-radius:20px;
+  background:rgba(139,92,246,.08);margin-bottom:22px;
+}
+.zt-hero h1{
+  font-family:'Rajdhani',sans-serif;font-weight:700;font-size:clamp(34px,7vw,64px);text-transform:uppercase;
+  letter-spacing:.03em;line-height:1.05;
+  background:linear-gradient(120deg,#fff 10%,var(--zt-neon) 55%,var(--zt-pink) 90%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 0 50px rgba(168,85,247,.35);
+}
+.zt-hero .zt-sub{
+  margin-top:14px;font-family:'Rajdhani',sans-serif;font-weight:700;letter-spacing:.15em;font-size:clamp(13px,2vw,18px);
+  color:var(--zt-neon);text-transform:uppercase;
+}
+.zt-hero .zt-sub b{color:#fff;}
+.zt-hero p.zt-tag{max-width:560px;margin:18px auto 0;color:var(--zt-text-dim);font-size:14px;line-height:1.6;}
+.zt-hero-actions{display:flex;gap:14px;justify-content:center;margin-top:28px;flex-wrap:wrap;}
+
+.zt-section{padding:48px 0;position:relative;}
+.zt-section-head{text-align:center;margin-bottom:30px;}
+.zt-section-head .zt-eyebrow{margin-bottom:10px;}
+.zt-section-head h2{
+  font-family:'Rajdhani',sans-serif;font-size:clamp(24px,4vw,34px);text-transform:uppercase;font-weight:700;color:#fff;
+  text-shadow:0 0 22px rgba(168,85,247,.3);
+}
+.zt-section-head p{color:var(--zt-text-faint);font-size:13px;margin-top:6px;}
+
+.zt-btn{
+  cursor:pointer;border:none;padding:13px 26px;border-radius:6px;font-weight:700;font-size:14px;
+  font-family:'Rajdhani',sans-serif;letter-spacing:.04em;transition:transform .12s ease, box-shadow .18s ease;
+  text-transform:uppercase;
+}
+.zt-btn:active{transform:scale(.96);}
+.zt-btn-glow{
+  background:linear-gradient(135deg,var(--zt-purple),var(--zt-pink));color:#fff;
+  box-shadow:0 0 18px rgba(168,85,247,.55), 0 4px 20px rgba(168,85,247,.35);
+}
+.zt-btn-glow:hover{box-shadow:0 0 30px rgba(168,85,247,.8), 0 6px 26px rgba(232,121,249,.4);}
+.zt-btn-ghost{background:transparent;border:1px solid var(--zt-border);color:#fff;}
+.zt-btn-ghost:hover{border-color:var(--zt-neon);color:var(--zt-neon);}
+.zt-btn-block{width:100%;padding:16px;font-size:16px;}
+
+.zt-diamond-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:16px;}
+.zt-dcard{
+  background:linear-gradient(160deg,var(--zt-panel),var(--zt-panel-alt));border:1px solid var(--zt-border);
+  border-radius:12px;padding:20px 14px;text-align:center;position:relative;overflow:hidden;
+  transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;cursor:pointer;
+}
+.zt-dcard::after{
+  content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(168,85,247,.25),transparent 65%);
+  opacity:0;transition:opacity .2s ease;
+}
+.zt-dcard:hover{transform:translateY(-4px);border-color:var(--zt-neon);box-shadow:0 10px 30px rgba(139,92,246,.35);}
+.zt-dcard:hover::after{opacity:1;}
+.zt-dcard .zt-gem{font-size:30px;filter:drop-shadow(0 0 10px rgba(168,85,247,.7));position:relative;z-index:1;}
+.zt-dcard .zt-amt{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:17px;margin-top:8px;color:#fff;position:relative;z-index:1;}
+.zt-dcard .zt-price{
+  margin-top:10px;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:19px;color:var(--zt-neon);position:relative;z-index:1;
+}
+.zt-dcard .zt-price small{color:var(--zt-text-faint);font-size:11px;font-weight:600;}
+
+.zt-membership-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+@media(max-width:760px){.zt-membership-grid{grid-template-columns:1fr;}}
+.zt-mcard{
+  background:linear-gradient(160deg,var(--zt-panel),var(--zt-panel-alt));border:1px solid var(--zt-border);
+  border-radius:14px;padding:26px 20px;text-align:center;position:relative;transition:transform .18s,box-shadow .18s;
+}
+.zt-mcard:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(139,92,246,.3);border-color:var(--zt-neon);}
+.zt-mcard .zt-mtitle{font-family:'Rajdhani',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:13px;color:var(--zt-neon);}
+.zt-mcard .zt-mname{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:22px;color:#fff;margin:10px 0 4px;}
+.zt-mcard .zt-mprice{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:26px;color:#fff;text-shadow:0 0 20px rgba(168,85,247,.5);}
+.zt-mcard .zt-mprice span{font-size:12px;color:var(--zt-text-faint);font-weight:600;}
+
+.zt-payment-row{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;}
+.zt-pay{
+  display:flex;align-items:center;gap:12px;background:var(--zt-panel);border:1px solid var(--zt-border);
+  border-radius:10px;padding:14px 24px;min-width:170px;transition:border-color .15s,transform .15s;
+}
+.zt-pay:hover{border-color:var(--zt-neon);transform:translateY(-2px);}
+.zt-pay .zt-pay-ic{
+  width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;
+  color:#fff;flex-shrink:0;
+}
+.zt-pay .zt-pay-name{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:15px;color:#fff;}
+.zt-pay .zt-pay-sub{font-size:10px;color:var(--zt-text-faint);text-transform:uppercase;letter-spacing:.06em;}
+
+.zt-panel{
+  background:linear-gradient(160deg,var(--zt-panel),var(--zt-panel-alt));border:1px solid var(--zt-border);
+  border-radius:16px;padding:28px;box-shadow:0 0 40px rgba(139,92,246,.08);
+}
+.zt-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media(max-width:640px){.zt-form-grid{grid-template-columns:1fr;}}
+.zt-field{margin-bottom:0;}
+.zt-field label{display:block;font-size:11px;color:var(--zt-text-dim);margin-bottom:6px;text-transform:uppercase;letter-spacing:.08em;font-weight:600;}
+.zt-field input,.zt-field select,.zt-field textarea{
+  width:100%;background:var(--zt-black);border:1px solid var(--zt-border);color:#F2ECFB;
+  padding:12px 14px;border-radius:8px;font-family:'Inter',sans-serif;font-size:14px;outline:none;transition:border-color .15s,box-shadow .15s;
+}
+.zt-field input:focus,.zt-field select:focus,.zt-field textarea:focus{
+  border-color:var(--zt-neon);box-shadow:0 0 0 3px rgba(168,85,247,.18);
+}
+.zt-field input[type="file"]{padding:9px 12px;}
+.zt-field textarea{resize:vertical;min-height:80px;}
+
+.zt-contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+@media(max-width:640px){.zt-contact-grid{grid-template-columns:1fr;}}
+.zt-contact-card{
+  background:linear-gradient(160deg,var(--zt-panel),var(--zt-panel-alt));border:1px solid var(--zt-border);
+  border-radius:14px;padding:24px;text-align:center;
+}
+.zt-contact-card .zt-cic{font-size:30px;margin-bottom:10px;}
+.zt-contact-card .zt-cname{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:18px;color:#fff;}
+.zt-contact-card .zt-chandle{color:var(--zt-text-dim);font-size:13px;margin:4px 0 16px;}
+.zt-contact-card a.zt-btn{display:inline-block;text-decoration:none;}
+
+.zt-success{
+  border:1px solid rgba(88,235,150,.4);background:rgba(88,235,150,.08);border-radius:12px;padding:20px;
+  text-align:center;margin-top:18px;
+}
+.zt-success b{color:#5CEFA0;font-size:16px;display:block;margin-bottom:4px;font-family:'Rajdhani',sans-serif;text-transform:uppercase;letter-spacing:.04em;}
+.zt-success span{color:var(--zt-text-dim);font-size:13px;}
+
+.zt-footer{
+  text-align:center;padding:40px 20px 10px;border-top:1px solid var(--zt-border);margin-top:20px;color:var(--zt-text-faint);
+}
+.zt-footer .zt-fbrand{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:20px;color:#fff;letter-spacing:.04em;}
+.zt-footer .zt-ftag{color:var(--zt-neon);font-size:11px;letter-spacing:.2em;margin:6px 0 18px;text-transform:uppercase;font-weight:700;}
+.zt-footer .zt-flinks{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;font-size:13px;}
+.zt-footer .zt-flinks a{color:var(--zt-text-dim);text-decoration:none;}
+.zt-footer .zt-flinks a:hover{color:var(--zt-neon);}
+
+.topup-banner{cursor:pointer;}
+
+/* ============================= SHARED TOPUP ORDER SYSTEM (Diamond + Zyrtec + Admin) ============================= */
+.order-status-tag{display:inline-block;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;}
+.order-status-tag.pending{background:rgba(242,183,5,.15);color:var(--gold);}
+.order-status-tag.verified{background:rgba(0,224,184,.15);color:var(--cyan);}
+.order-status-tag.processing{background:rgba(139,92,246,.18);color:#C084FC;}
+.order-status-tag.completed{background:rgba(51,226,139,.15);color:#33E28B;}
+.order-status-tag.rejected{background:rgba(230,57,70,.18);color:#FF8A93;}
+
+.tomodal{max-width:440px;}
+.to-field{margin-bottom:14px;}
+.to-field label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-dim);margin-bottom:6px;font-weight:600;}
+.to-summary{border:1px solid rgba(168,85,247,.35);background:rgba(168,85,247,.08);border-radius:10px;padding:14px 16px;margin-bottom:18px;}
+.to-summary.theme-diamond{border-color:rgba(255,75,43,.35);background:rgba(255,75,43,.08);}
+.to-summary span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-faint);margin-bottom:4px;}
+.to-summary b{font-size:18px;color:#fff;font-family:'Rajdhani',sans-serif;}
+
+/* Diamond TOPUP CENTER — simple page, fire/gold themed */
+.dt-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));}
+.dt-card{text-align:center;transition:border-color .15s,transform .15s;}
+.dt-card:hover{transform:translateY(-3px);border-color:var(--fire);}
+.dt-gem{font-size:26px;filter:drop-shadow(0 0 8px rgba(255,75,43,.5));}
+.dt-amt{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:16px;margin-top:8px;}
+.dt-price{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:19px;color:var(--gold);margin-top:6px;}
+
+/* Discord-style text-only support chat widget */
+.sc-fab{position:fixed;bottom:22px;right:22px;width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#8B5CF6,#E879F9);
+  display:flex;align-items:center;justify-content:center;font-size:24px;cursor:pointer;box-shadow:0 6px 20px rgba(139,92,246,.5);z-index:60;}
+.sc-panel{position:fixed;bottom:22px;right:22px;width:320px;max-height:460px;background:#12151C;border:1px solid rgba(168,85,247,.3);
+  border-radius:14px;display:flex;flex-direction:column;box-shadow:0 12px 40px rgba(0,0,0,.5);z-index:60;overflow:hidden;}
+.sc-head{padding:12px 14px;background:linear-gradient(135deg,#1B0E30,#150A26);font-family:'Rajdhani',sans-serif;font-weight:700;color:#fff;letter-spacing:.03em;}
+.sc-body{flex:1;overflow-y:auto;padding:10px 12px;max-height:300px;}
+.sc-msg{margin-bottom:10px;max-width:88%;}
+.sc-msg-author{font-size:10px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px;}
+.sc-msg-text{background:var(--bg-panel-alt);padding:8px 10px;border-radius:8px;font-size:13px;color:var(--text);word-wrap:break-word;}
+.sc-msg-admin .sc-msg-text{background:rgba(139,92,246,.18);}
+.sc-msg-me{margin-left:auto;}
+.sc-msg-me .sc-msg-text{background:rgba(255,75,43,.15);}
+.sc-input-row{display:flex;gap:6px;padding:10px;border-top:1px solid var(--border);}
+.sc-input-row input{flex:1;}
+@media(max-width:480px){.sc-panel{width:92vw;right:4vw;}}
+
+/* ============================= WORLD CHAT — dedicated page styles (scoped, .wc-*) ============================= */
+.wc-banner{cursor:pointer;background:linear-gradient(90deg,rgba(0,224,184,.14),rgba(61,139,255,.14));border-top:1px solid rgba(0,224,184,.25);border-bottom:1px solid rgba(0,224,184,.25);color:#7FF5DE;text-align:center;padding:9px 14px;font-family:'Rajdhani',sans-serif;font-weight:700;letter-spacing:.06em;font-size:13px;}
+.wc-shell{display:grid;grid-template-columns:280px 1fr;gap:16px;height:calc(100vh - 210px);min-height:520px;}
+@media (max-width:900px){.wc-shell{grid-template-columns:1fr;height:auto;}}
+.wc-side{background:var(--bg-panel);border:1px solid var(--border);border-radius:10px;display:flex;flex-direction:column;overflow:hidden;}
+.wc-side-head{padding:14px;border-bottom:1px solid var(--border);}
+.wc-side-head input{font-size:13px;}
+.wc-userlist{flex:1;overflow-y:auto;}
+.wc-user-row{display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.04);}
+.wc-user-row:hover{background:var(--bg-panel-alt);}
+.wc-user-row img{width:36px;height:36px;border-radius:50%;object-fit:cover;flex-shrink:0;}
+.wc-user-meta{flex:1;min-width:0;}
+.wc-user-meta b{display:block;font-size:13px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.wc-user-meta span{font-size:11px;color:var(--text-faint);}
+.wc-dot{width:9px;height:9px;border-radius:50%;background:var(--text-faint);flex-shrink:0;}
+.wc-dot.online{background:#33E28B;box-shadow:0 0 6px rgba(51,226,139,.7);}
+.wc-main{background:var(--bg-panel);border:1px solid var(--border);border-radius:10px;display:flex;flex-direction:column;overflow:hidden;min-height:0;}
+.wc-main-head{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.wc-main-head h3{font-size:16px;}
+.wc-feed{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;}
+.wc-msg{display:flex;gap:10px;max-width:78%;}
+.wc-msg.me{align-self:flex-end;flex-direction:row-reverse;}
+.wc-msg img.wc-av{width:32px;height:32px;border-radius:50%;flex-shrink:0;object-fit:cover;}
+.wc-bubble{background:var(--bg-panel-alt);border:1px solid var(--border);border-radius:12px;padding:8px 12px;position:relative;}
+.wc-msg.me .wc-bubble{background:linear-gradient(135deg,rgba(255,75,43,.18),rgba(255,75,43,.06));border-color:rgba(255,75,43,.3);}
+.wc-bubble .wc-uname{font-size:11px;font-weight:700;color:var(--cyan);margin-bottom:2px;}
+.wc-msg.me .wc-bubble .wc-uname{color:var(--gold);}
+.wc-bubble .wc-text{font-size:14px;line-height:1.4;word-break:break-word;white-space:pre-wrap;}
+.wc-bubble .wc-text.deleted{color:var(--text-faint);font-style:italic;}
+.wc-bubble .wc-time{font-size:10px;color:var(--text-faint);margin-top:4px;}
+.wc-bubble .wc-reply{border-left:2px solid var(--cyan);padding:2px 8px;margin-bottom:6px;font-size:11px;color:var(--text-dim);background:rgba(0,224,184,.06);border-radius:4px;}
+.wc-bubble img.wc-photo{max-width:220px;border-radius:8px;margin-top:4px;cursor:pointer;display:block;}
+.wc-actions{display:flex;gap:8px;margin-top:4px;opacity:.55;}
+.wc-actions span{font-size:10px;cursor:pointer;color:var(--text-dim);}
+.wc-actions span:hover{color:var(--fire);}
+.wc-compose{border-top:1px solid var(--border);padding:12px 14px;}
+.wc-reply-preview{display:flex;align-items:center;justify-content:space-between;background:var(--bg-panel-alt);border-left:2px solid var(--cyan);border-radius:4px;padding:6px 10px;margin-bottom:8px;font-size:12px;color:var(--text-dim);}
+.wc-compose-row{display:flex;gap:8px;align-items:flex-end;}
+.wc-compose-row textarea{min-height:38px;max-height:110px;resize:none;font-size:14px;}
+.wc-icon-btn{background:var(--bg);border:1px solid var(--border);color:var(--text-dim);width:38px;height:38px;border-radius:8px;cursor:pointer;font-size:17px;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+.wc-icon-btn:hover{color:var(--fire);border-color:var(--fire);}
+.wc-emoji-pop{position:absolute;bottom:52px;background:var(--bg-panel);border:1px solid var(--border);border-radius:8px;padding:8px;display:grid;grid-template-columns:repeat(8,1fr);gap:4px;z-index:20;box-shadow:0 8px 24px rgba(0,0,0,.5);}
+.wc-emoji-pop span{cursor:pointer;font-size:18px;text-align:center;padding:3px;border-radius:4px;}
+.wc-emoji-pop span:hover{background:var(--bg-panel-alt);}
+.wc-ban-banner{background:rgba(230,57,70,.12);border:1px solid rgba(230,57,70,.4);color:#FF8A93;padding:14px 18px;border-radius:8px;text-align:center;font-size:13px;margin:14px 0;}
+.wc-warn-banner{background:rgba(242,183,5,.1);border:1px solid rgba(242,183,5,.35);color:var(--gold);padding:10px 14px;border-radius:6px;font-size:12px;margin-bottom:10px;}
+.wc-profile-pop{padding:16px;min-width:220px;}
+.wc-profile-pop img{width:64px;height:64px;border-radius:50%;margin-bottom:10px;object-fit:cover;}
+.wc-profile-pop h4{font-size:16px;margin-bottom:2px;}
+.wc-profile-pop .wc-pp-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+.wc-call-overlay{position:fixed;inset:0;background:rgba(5,6,9,.92);z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;}
+.wc-call-avatar{width:110px;height:110px;border-radius:50%;object-fit:cover;box-shadow:0 0 40px rgba(0,224,184,.35);}
+.wc-call-status{color:var(--text-dim);font-size:14px;letter-spacing:.04em;}
+.wc-call-name{font-size:22px;font-weight:700;font-family:'Rajdhani',sans-serif;}
+.wc-call-videos{position:relative;width:100%;max-width:820px;aspect-ratio:16/10;background:#000;border-radius:12px;overflow:hidden;}
+.wc-call-videos video.remote{width:100%;height:100%;object-fit:cover;}
+.wc-call-videos video.local{position:absolute;bottom:14px;right:14px;width:140px;border-radius:8px;border:2px solid rgba(255,255,255,.2);object-fit:cover;background:#000;}
+.wc-call-controls{display:flex;gap:14px;}
+.wc-call-btn{width:54px;height:54px;border-radius:50%;border:none;cursor:pointer;font-size:20px;display:flex;align-items:center;justify-content:center;background:var(--bg-panel-alt);color:var(--text);}
+.wc-call-btn.end{background:var(--danger);color:#fff;}
+.wc-call-btn.active-off{background:rgba(230,57,70,.25);color:#FF8A93;}
+.wc-admin-table{width:100%;border-collapse:collapse;font-size:13px;}
+.wc-admin-table th,.wc-admin-table td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left;}
+.wc-admin-table th{color:var(--text-faint);text-transform:uppercase;font-size:10px;letter-spacing:.08em;}
+.wc-tag{display:inline-block;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700;text-transform:uppercase;}
+.wc-tag.open{background:rgba(242,183,5,.15);color:var(--gold);}
+.wc-tag.resolved{background:rgba(51,226,139,.15);color:#33E28B;}
+.wc-tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap;}
+.wc-tab{padding:8px 14px;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;background:var(--bg-panel-alt);color:var(--text-dim);border:1px solid var(--border);}
+.wc-tab.active{color:var(--fire);border-color:var(--fire);}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand" onclick="go(currentUser?'dashboard':'landing')">
+    <span class="flame">🔥</span>
+    <div>NEPALI ESP ZONE<small>FREE FIRE ESPORTS HUB</small></div>
+  </div>
+  <div class="nav" id="navLinks"></div>
+</div>
+
+<div class="topup-banner" title="Open a Topup Center">
+  <span onclick="go('diamond')">💎 DIAMOND TOPUP CENTER</span> &nbsp;•&nbsp; <span onclick="go('topup')">ZYRTEC TOPUP CENTER</span> &nbsp;•&nbsp; TIKTOK मा उपलब्ध 💎
+</div>
+
+<main id="app"></main>
+
+<footer>NEPALI ESP ZONE — community-built Free Fire eSports hub. Demo prototype, data is illustrative.</footer>
+
+<div id="modalRoot"></div>
+<div id="toastRoot"></div>
+<div id="wcCallRoot"></div>
+
+<script>
+/* ============================= STORAGE HELPERS ============================= */
+async function sGet(key, shared=true){
+  try{ const r = await window.storage.get(key, shared); return r ? JSON.parse(r.value) : null; }
+  catch(e){ return null; }
+}
+async function sSet(key, value, shared=true){
+  try{ await window.storage.set(key, JSON.stringify(value), shared); return true; }
+  catch(e){ console.error('storage set failed', e); return false; }
+}
+async function sDel(key, shared=true){
+  try{ await window.storage.delete(key, shared); }catch(e){}
+}
+async function sList(prefix, shared=true){
+  try{ const r = await window.storage.list(prefix, shared); return r ? r.keys : []; }
+  catch(e){ return []; }
+}
+
+/* ============================= UTIL ============================= */
+function uid(prefix){ return prefix+'_'+Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4); }
+function esc(s){ return (s||'').toString().replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function timeAgo(ts){
+  const s = Math.floor((Date.now()-ts)/1000);
+  if(s<60) return 'just now';
+  if(s<3600) return Math.floor(s/60)+'m ago';
+  if(s<86400) return Math.floor(s/3600)+'h ago';
+  return Math.floor(s/86400)+'d ago';
+}
+function avatarDataUri(name, bg){
+  const initials = (name||'?').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase() || '?';
+  const colors = ['#FF4B2B','#F2B705','#00E0B8','#8A5CF5','#3D8BFF'];
+  let hash=0; for(const c of (name||'')) hash = (hash + c.charCodeAt(0))%colors.length;
+  const color = bg || colors[hash];
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect width="120" height="120" fill="${color}"/><text x="50%" y="54%" font-family="Rajdhani,sans-serif" font-size="46" font-weight="700" fill="#0B0D12" text-anchor="middle" dominant-baseline="middle">${initials}</text></svg>`;
+  return 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svg)));
+}
+function toast(msg){
+  const el = document.createElement('div');
+  el.className='toast'; el.textContent=msg;
+  document.getElementById('toastRoot').appendChild(el);
+  setTimeout(()=>el.remove(), 2600);
+}
+function closeModal(){ document.getElementById('modalRoot').innerHTML=''; }
+function openModal(html){ document.getElementById('modalRoot').innerHTML =
+  `<div class="modal-overlay" onclick="if(event.target===this) closeModal()"><div class="modal" style="position:relative">
+     <span class="modal-close" onclick="closeModal()">✕</span>${html}</div></div>`; }
+
+/* ============================= PASSWORD HASHING =============================
+   Client-side only demo: SHA-256 with a per-account random salt via the
+   browser's SubtleCrypto API. This is meaningfully better than storing plain
+   text, but it is NOT a substitute for real server-side hashing (bcrypt/argon2)
+   — a genuinely secure deployment needs a backend, which this static page
+   does not have. */
+function randomSalt(){ return Math.random().toString(36).slice(2)+Date.now().toString(36); }
+async function sha256Hex(str){
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+async function hashPassword(password, salt){ return sha256Hex(salt+':'+password); }
+async function verifyPassword(password, player){
+  if(player.passwordHash && player.passwordSalt){
+    return (await hashPassword(password, player.passwordSalt)) === player.passwordHash;
+  }
+  // legacy fallback for older demo accounts created before hashing was added
+  return player.password === password;
+}
+
+/* ============================= STATE ============================= */
+let currentUser = null; // player object
+let unreadNotifCount = 0;
+let unreadMsgCount = 0;
+let activeThreadKey = null;
+let activeThreadOther = null;
+
+const ROLES = ['Rusher','Sniper','IGL','Support'];
+
+/* ============================= SESSION ============================= */
+async function init(){
+  const sess = await sGet('session:user', false);
+  if(sess && sess.username){
+    const p = await sGet('players:'+sess.username);
+    if(p) currentUser = p;
+  }
+  renderNav();
+  renderScWidget();
+  if(currentUser){ await refreshBadges(); startWcGlobalListener(); go('dashboard'); }
+  else go('landing');
+}
+
+function renderNav(){
+  const nav = document.getElementById('navLinks');
+  const homeLink = `<span class="nav-link" data-v="${currentUser?'dashboard':'landing'}" onclick="go(currentUser?'dashboard':'landing')">Home</span>`;
+  const diamondLink = `<span class="nav-link" data-v="diamond" onclick="go('diamond')">Diamond Topup Center</span>`;
+  const zyrtecBtn = `<button class="btn btn-sm" data-v="topup" onclick="go('topup')" style="background:linear-gradient(135deg,#8B5CF6,#E879F9);color:#fff;box-shadow:0 0 12px rgba(168,85,247,.5);">💎 Zyrtec Topup Center</button>`;
+  const contactLink = `<span class="nav-link" data-v="contact" onclick="go('contact')">Contact</span>`;
+  if(!currentUser){
+    nav.innerHTML = `
+      ${homeLink}
+      ${diamondLink}
+      ${zyrtecBtn}
+      ${contactLink}
+      <span class="nav-link" onclick="go('worldchat')">🌍 World Chat</span>
+      <span class="nav-link" onclick="go('login')">Sign In / Log In</span>
+      <button class="btn btn-fire btn-sm" onclick="go('signup')">Sign up for free</button>`;
+    return;
+  }
+  nav.innerHTML = `
+    ${homeLink}
+    ${diamondLink}
+    ${zyrtecBtn}
+    <span class="nav-link" data-v="myorders" onclick="go('myorders')">My Orders</span>
+    ${contactLink}
+    <span class="nav-link" data-v="dashboard" onclick="go('dashboard')">Dashboard</span>
+    <span class="nav-link" data-v="search" onclick="go('search')">Search</span>
+    <span class="nav-link" data-v="messages" onclick="go('messages')">Messages${unreadMsgCount?`<span class="badge">${unreadMsgCount}</span>`:''}</span>
+    <span class="nav-link" data-v="notifications" onclick="go('notifications')">Alerts${unreadNotifCount?`<span class="badge">${unreadNotifCount}</span>`:''}</span>
+    <span class="nav-link" data-v="worldchat" onclick="go('worldchat')">🌍 World Chat</span>
+    ${WC_ADMIN_USERNAMES.includes(currentUser.username)?`<span class="nav-link" data-v="wcadmin" onclick="go('wcadmin')">🛡️ Moderation</span>`:''}
+    ${TOPUP_ADMIN_USERNAMES.includes(currentUser.username)?`<span class="nav-link" data-v="topupadmin" onclick="go('topupadmin')">🛠️ Order Admin</span><span class="nav-link" data-v="topupadminchats" onclick="go('topupadminchats')">💬 Support Inbox</span>`:''}
+    <span class="nav-link" onclick="viewPlayerProfile('${currentUser.username}')">My Profile</span>
+    <button class="btn btn-ghost btn-sm" onclick="logout()">Log out</button>`;
+}
+
+async function refreshBadges(){
+  if(!currentUser) return;
+  const notifs = await sGet('notifications:'+currentUser.username) || [];
+  unreadNotifCount = notifs.filter(n=>!n.read).length;
+  const threadKeys = await sGet('threads:p:'+currentUser.username) || [];
+  let unread = 0;
+  for(const tk of threadKeys){
+    const msgs = await sGet('msgs:'+tk) || [];
+    const last = msgs[msgs.length-1];
+    if(last && last.from !== 'p:'+currentUser.username && !(msgs._readBy||[]).includes) {}
+  }
+  // simplified unread heuristic using per-thread lastRead
+  const reads = await sGet('reads:p:'+currentUser.username, false) || {};
+  unread = 0;
+  for(const tk of threadKeys){
+    const msgs = await sGet('msgs:'+tk) || [];
+    const lastRead = reads[tk] || 0;
+    unread += msgs.filter(m=>m.ts>lastRead && m.from!=='p:'+currentUser.username).length;
+  }
+  unreadMsgCount = unread;
+  renderNav();
+}
+
+function logout(){ stopWcGlobalListener(); currentUser=null; sDel('session:user',false); renderNav(); go('landing'); }
+
+/* ============================= ROUTER ============================= */
+const routes = {};
+function go(name, param){
+  document.querySelectorAll('.nav-link').forEach(n=>n.classList.toggle('active', n.dataset.v===name));
+  const app = document.getElementById('app');
+  app.innerHTML = '<div class="view">Loading…</div>';
+  window.scrollTo(0,0);
+  routes[name] ? routes[name](param) : (app.innerHTML='<div class="empty"><b>Not found</b></div>');
+}
+
+/* ============================= LANDING ============================= */
+routes.landing = ()=>{
+  document.getElementById('app').innerHTML = `
+  <div class="view">
+    <section class="hero">
+      <div class="hero-eyebrow">⚡ Squad up. Rank up. Blaze on.</div>
+      <h1>BUILD YOUR<br><span>ESPORTS</span> LEGACY</h1>
+      <p>Register your Free Fire profile, form or join a squad, scout rivals, and message your team — all in one arena built for competitive players.</p>
+      <div class="hero-actions">
+        <button class="btn btn-fire" onclick="go('signup')">Sign up for free</button>
+        <button class="btn btn-ghost" onclick="go('login')">Log in</button>
+        <button class="btn" style="background:linear-gradient(135deg,#8B5CF6,#E879F9);color:#fff;box-shadow:0 0 16px rgba(168,85,247,.5);" onclick="go('topup')">💎 Topup Center</button>
+      </div>
+      <div class="hero-stats">
+        <div><b id="statPlayers">—</b><span>Players Registered</span></div>
+        <div><b id="statTeams">—</b><span>Active Squads</span></div>
+        <div><b>4</b><span>Combat Roles</span></div>
+      </div>
+    </section>
+  </div>`;
+  loadLandingStats();
+};
+async function loadLandingStats(){
+  const p = await sList('players:'); const t = await sList('teams:');
+  const pe = document.getElementById('statPlayers'); const te = document.getElementById('statTeams');
+  if(pe) pe.textContent = p.length; if(te) te.textContent = t.length;
+}
+
+/* ============================================================
+   SHARED TOPUP ORDER SYSTEM — used by both Diamond TOPUP CENTER
+   and Zyrtec TOPUP CENTER. Orders are stored in shared storage so
+   both the customer ("My Orders") and admin dashboard can read them.
+   ============================================================ */
+const ZT_DIAMOND_PACKAGES = [
+  {label:'115 Diamonds', price:114},
+  {label:'240 Diamonds', price:220},
+  {label:'355 Diamonds', price:330},
+  {label:'480 Diamonds', price:440},
+  {label:'610 Diamonds', price:550},
+  {label:'725 Diamonds', price:667},
+  {label:'850 Diamonds', price:779},
+  {label:'1090 Diamonds', price:995},
+  {label:'1240 Diamonds', price:1140},
+  {label:'2090 Diamonds', price:1879},
+  {label:'2530 Diamonds', price:2250},
+  {label:'5060 Diamonds', price:4400},
+];
+const ZT_MEMBERSHIP_PACKAGES = [
+  {label:'Weekly Membership', price:225},
+  {label:'Monthly Membership', price:1160},
+  {label:'Level Up Pass (Lvl 30)', price:650},
+];
+const ZT_PAYMENT_METHODS = ['Khalti','eSewa','Bank Transfer'];
+
+const TOPUP_ADMIN_USERNAMES = ['admin']; // usernames allowed into the Order Admin dashboard
+const TOPUP_FACEBOOK_URL = 'https://www.facebook.com/share/18mgx4CYfH/';
+const TOPUP_OWNER_EMAIL = 'paudelgovinda333@gmail.com';
+const ORDER_STATUS_FLOW = ['Pending Verification','Payment Verified','Processing','Completed','Rejected / Cancelled'];
+
+function statusClass(s){
+  if(s==='Payment Verified') return 'verified';
+  if(s==='Processing') return 'processing';
+  if(s==='Completed') return 'completed';
+  if(s==='Rejected / Cancelled') return 'rejected';
+  return 'pending';
+}
+function genOrderId(prefix){
+  return prefix+'-'+Date.now().toString(36).toUpperCase().slice(-5)+Math.random().toString(36).slice(2,6).toUpperCase();
+}
+
+/* Validates the screenshot file (type + size), then downsizes it into a
+   compressed JPEG data URL so it fits comfortably inside a storage value.
+   Server-side, a real deployment would additionally re-validate the file's
+   actual bytes (not just the browser-reported MIME type) before accepting it. */
+async function readScreenshotFile(fileInput){
+  const f = fileInput && fileInput.files && fileInput.files[0];
+  if(!f) return {error:'Please attach a payment screenshot.'};
+  const okTypes = ['image/jpeg','image/jpg','image/png'];
+  if(!okTypes.includes(f.type)) return {error:'Only JPG, JPEG, or PNG images are allowed.'};
+  if(f.size > 5*1024*1024) return {error:'Screenshot must be under 5MB.'};
+  try{
+    const dataUrl = await new Promise((resolve,reject)=>{
+      const reader = new FileReader();
+      reader.onload = ()=>{
+        const img = new Image();
+        img.onload = ()=>{
+          const maxW = 900;
+          const scale = Math.min(1, maxW/img.width);
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1,Math.round(img.width*scale));
+          canvas.height = Math.max(1,Math.round(img.height*scale));
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img,0,0,canvas.width,canvas.height);
+          resolve(canvas.toDataURL('image/jpeg',0.82));
+        };
+        img.onerror = ()=>reject(new Error('bad image'));
+        img.src = reader.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(f);
+    });
+    return {dataUrl, name:f.name};
+  }catch(e){ return {error:'Could not read that image — try a different file.'}; }
+}
+
+async function placeTopupOrder(opts){
+  const fileInput = document.getElementById(opts.fileInputId);
+  const shot = await readScreenshotFile(fileInput);
+  if(shot.error){ toast(shot.error); return null; }
+  const order = {
+    id: genOrderId(opts.source==='zyrtec' ? 'ZT' : 'DT'),
+    source: opts.source,
+    customerUsername: currentUser ? currentUser.username : null,
+    customerName: opts.name,
+    customerEmail: opts.email,
+    gameUid: opts.gameUid,
+    packageLabel: opts.packageLabel,
+    packagePrice: opts.packagePrice,
+    quantity: opts.quantity,
+    paymentMethod: opts.paymentMethod,
+    screenshotDataUrl: shot.dataUrl,
+    screenshotName: shot.name,
+    status: 'Pending Verification',
+    createdAt: Date.now()
+  };
+  const ok = await sSet('orders:'+order.id, order, true);
+  if(!ok){ toast('Could not save your order — try a smaller screenshot.'); return null; }
+  return order;
+}
+
+function mailtoForOrder(o){
+  const subject = encodeURIComponent('New Topup Order '+o.id);
+  const body = encodeURIComponent(
+`Order ID: ${o.id}
+Customer: ${o.customerName}
+Email: ${o.customerEmail}
+Game UID: ${o.gameUid}
+Package: ${o.packageLabel}
+Quantity: ${o.quantity}
+Amount: Rs.${o.packagePrice}
+Payment Method: ${o.paymentMethod}
+Date: ${new Date(o.createdAt).toLocaleString()}
+Status: ${o.status}`);
+  return `mailto:${TOPUP_OWNER_EMAIL}?subject=${subject}&body=${body}`;
+}
+
+function orderConfirmationHtml(order, theme){
+  const accent = theme==='diamond' ? 'var(--fire)' : '#A855F7';
+  return `
+  <div class="to-summary" style="border-color:${accent};text-align:center;">
+    <span>Order Confirmed</span>
+    <b style="font-size:22px;">${esc(order.id)}</b>
+    <div style="margin-top:14px;text-align:left;display:grid;gap:6px;font-size:13px;color:var(--text-dim);">
+      <div><b style="color:#fff;">Customer:</b> ${esc(order.customerName)}</div>
+      <div><b style="color:#fff;">Package:</b> ${esc(order.packageLabel)}</div>
+      <div><b style="color:#fff;">Diamond Quantity:</b> ${esc(String(order.quantity))}</div>
+      <div><b style="color:#fff;">Amount:</b> Rs. ${esc(String(order.packagePrice))}</div>
+      <div><b style="color:#fff;">Status:</b> <span class="order-status-tag ${statusClass(order.status)}">${esc(order.status)}</span></div>
+    </div>
+    <p style="margin-top:14px;font-size:12px;color:var(--text-faint);">We'll verify your payment and deliver your diamonds shortly. Need help right away? Message us on Facebook.</p>
+    <a class="btn btn-fire" style="display:inline-block;margin-top:14px;text-decoration:none;" href="${TOPUP_FACEBOOK_URL}" target="_blank" rel="noopener">📘 CONTACT US ON FACEBOOK</a>
+  </div>`;
+}
+
+function openTopupOrderModal(source, packageLabel, packagePrice){
+  const theme = source==='diamond' ? 'diamond' : 'zyrtec';
+  const accent = theme==='diamond' ? 'var(--fire)' : '#A855F7';
+  const prefillName = currentUser ? (currentUser.name || currentUser.ign || currentUser.username) : '';
+  const prefillEmail = currentUser ? (currentUser.email || '') : '';
+  openModal(`
+    <div class="tomodal">
+      <div class="hud-label" style="color:${accent}">${theme==='diamond'?'Diamond':'Zyrtec'} Topup Center</div>
+      <h2 style="margin-bottom:14px;">Place Order</h2>
+      <div class="to-summary theme-${theme}">
+        <span>Selected Package</span>
+        <b>${esc(packageLabel)} — Rs.${packagePrice}</b>
+      </div>
+      <div class="to-field"><label>Full Name *</label><input id="toName" value="${esc(prefillName)}" placeholder="Your full name"></div>
+      <div class="to-field"><label>Email *</label><input id="toEmail" type="email" value="${esc(prefillEmail)}" placeholder="you@example.com"></div>
+      <div class="to-field"><label>Game UID / Player ID *</label><input id="toUid" placeholder="e.g. 123456789"></div>
+      <div class="to-field"><label>Diamond Quantity *</label><input id="toQty" type="number" min="1" value="1"></div>
+      <div class="to-field"><label>Payment Method *</label>
+        <select id="toPayMethod"><option value="">— Select —</option>${ZT_PAYMENT_METHODS.map(m=>`<option>${m}</option>`).join('')}</select>
+      </div>
+      <div class="to-field"><label>Payment Screenshot (JPG, JPEG or PNG, max 5MB) *</label><input id="toShot" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png"></div>
+      <button class="btn btn-fire" style="width:100%;margin-top:6px;" onclick="submitTopupOrderModal('${source}','${esc(packageLabel).replace(/'/g,"\\'")}',${packagePrice})">💎 PLACE ORDER</button>
+      ${!currentUser ? `<p class="small-note" style="margin-top:10px;">Not logged in — this order still goes through, but <a style="color:${accent};cursor:pointer" onclick="closeModal();go('login')">log in</a> first so it shows up under "My Orders".</p>` : ''}
+    </div>
+  `);
+}
+async function submitTopupOrderModal(source, packageLabel, packagePrice){
+  const name = document.getElementById('toName').value.trim();
+  const email = document.getElementById('toEmail').value.trim();
+  const gameUid = document.getElementById('toUid').value.trim();
+  const quantity = document.getElementById('toQty').value;
+  const paymentMethod = document.getElementById('toPayMethod').value;
+  if(!name || !email || !gameUid || !quantity || !paymentMethod) return toast('Please fill in all required fields');
+  if(!/^\S+@\S+\.\S+$/.test(email)) return toast('Enter a valid email address');
+  if(Number(quantity) <= 0) return toast('Quantity must be at least 1');
+  const order = await placeTopupOrder({source, packageLabel, packagePrice, quantity, gameUid, name, email, paymentMethod, fileInputId:'toShot'});
+  if(!order) return;
+  closeModal();
+  toast('Order placed! Order ID '+order.id);
+  openModal(orderConfirmationHtml(order, source==='diamond'?'diamond':'zyrtec'));
+}
+
+/* ============================= DIAMOND TOPUP CENTER (simple page) ============================= */
+routes.diamond = ()=>{
+  document.getElementById('app').innerHTML = `
+  <div class="view">
+    <div class="section-head">
+      <div><span class="hud-label" style="color:var(--fire)">💎 Official Topup</span><h2>DIAMOND TOPUP CENTER</h2></div>
+    </div>
+    <p style="color:var(--text-dim);max-width:640px;margin-bottom:24px;">Simple, fast Free Fire diamond top-ups. Pick a package, place your order, and we'll verify your payment and deliver.</p>
+    <div class="grid dt-grid">
+      ${ZT_DIAMOND_PACKAGES.map(p=>`
+        <div class="hud-panel dt-card">
+          <div class="dt-gem">💎</div>
+          <div class="dt-amt">${p.label}</div>
+          <div class="dt-price">Rs.${p.price}</div>
+          <button class="btn btn-fire btn-sm" style="width:100%;margin-top:12px;" onclick="openTopupOrderModal('diamond','${esc(p.label)}',${p.price})">PLACE ORDER</button>
+        </div>`).join('')}
+    </div>
+    <div style="margin-top:34px;text-align:center;">
+      <a class="btn btn-ghost" href="${TOPUP_FACEBOOK_URL}" target="_blank" rel="noopener">📘 CONTACT US ON FACEBOOK</a>
+    </div>
+  </div>`;
+};
+
+/* ============================= ZYRTEC TOPUP CENTER (full-featured page) ============================= */
+routes.topup = ()=>{
+  document.getElementById('app').innerHTML = `
+  <div class="view zt-page">
+    <svg class="zt-himal" viewBox="0 0 1200 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="0,200 0,120 120,40 220,110 320,20 430,120 540,60 650,130 760,50 880,120 980,70 1080,130 1200,90 1200,200" fill="#8B5CF6" opacity="0.28"/>
+      <polygon points="0,200 0,160 150,90 280,150 400,80 520,150 660,100 800,160 950,110 1080,160 1200,130 1200,200" fill="#E879F9" opacity="0.16"/>
+    </svg>
+
+    <div class="zt-inner">
+
+      <!-- HERO -->
+      <div class="zt-hero">
+        <div class="zt-eyebrow">⛰️ Nepal's Trusted Topup Store</div>
+        <h1>ZYRTEC<br>TOPUP CENTER</h1>
+        <div class="zt-sub"><span class="zt-flag">🇳🇵</span><b>FAST</b> • <b>SAFE</b> • <b>TRUSTED</b> FREE FIRE TOP-UP <span class="zt-flag">💎</span></div>
+        <p class="zt-tag">Nepal's own Free Fire diamond top-up hub — instant delivery, verified payments, and support built for the local eSports community.</p>
+        <div class="zt-hero-actions">
+          <button class="zt-btn zt-btn-glow" onclick="document.getElementById('ztPackages').scrollIntoView({behavior:'smooth'})">💎 Order Now</button>
+          <button class="zt-btn zt-btn-ghost" onclick="go(currentUser?'myorders':'login')">${currentUser?'My Orders':'Log In / Sign Up'}</button>
+        </div>
+      </div>
+
+      <!-- DIAMOND PACKAGES -->
+      <div class="zt-section" id="ztPackages">
+        <div class="zt-section-head">
+          <div class="zt-eyebrow">💎 Diamond Packages</div>
+          <h2>Choose Your Diamonds</h2>
+          <p>Instant top-up straight to your Free Fire UID</p>
+        </div>
+        <div class="zt-diamond-grid">
+          ${ZT_DIAMOND_PACKAGES.map(p=>`
+            <div class="zt-dcard">
+              <div class="zt-gem">💎</div>
+              <div class="zt-amt">${p.label}</div>
+              <div class="zt-price">Rs.${p.price}<br><small>only</small></div>
+              <button class="zt-btn zt-btn-glow" style="width:100%;margin-top:12px;padding:9px;font-size:12px;" onclick="openTopupOrderModal('zyrtec','${esc(p.label)}',${p.price})">PLACE ORDER</button>
+            </div>`).join('')}
+        </div>
+      </div>
+
+      <!-- MEMBERSHIP -->
+      <div class="zt-section">
+        <div class="zt-section-head">
+          <div class="zt-eyebrow">⭐ Membership</div>
+          <h2>Membership Plans</h2>
+          <p>Weekly & monthly memberships plus level up passes</p>
+        </div>
+        <div class="zt-membership-grid">
+          ${ZT_MEMBERSHIP_PACKAGES.map(p=>`
+            <div class="zt-mcard">
+              <div class="zt-mtitle">Membership</div>
+              <div class="zt-mname">${p.label}</div>
+              <div class="zt-mprice">Rs.${p.price} <span>/ plan</span></div>
+              <button class="zt-btn zt-btn-glow" style="width:100%;margin-top:14px;" onclick="openTopupOrderModal('zyrtec','${esc(p.label)}',${p.price})">PLACE ORDER</button>
+            </div>`).join('')}
+        </div>
+      </div>
+
+      <!-- PAYMENT METHODS -->
+      <div class="zt-section">
+        <div class="zt-section-head">
+          <div class="zt-eyebrow">💳 Pay With</div>
+          <h2>Payment Methods</h2>
+          <p>Choose whichever is easiest for you</p>
+        </div>
+        <div class="zt-payment-row">
+          <div class="zt-pay"><div class="zt-pay-ic" style="background:linear-gradient(135deg,#5C2D91,#8B5CF6);">K</div><div><div class="zt-pay-name">Khalti</div><div class="zt-pay-sub">Digital Wallet</div></div></div>
+          <div class="zt-pay"><div class="zt-pay-ic" style="background:linear-gradient(135deg,#60BB46,#3D8B2C);">e</div><div><div class="zt-pay-name">eSewa</div><div class="zt-pay-sub">Digital Wallet</div></div></div>
+          <div class="zt-pay"><div class="zt-pay-ic" style="background:linear-gradient(135deg,#A855F7,#E879F9);">🏦</div><div><div class="zt-pay-name">Bank Transfer</div><div class="zt-pay-sub">Direct Deposit</div></div></div>
+        </div>
+      </div>
+
+      <!-- CONTACT -->
+      <div class="zt-section">
+        <div class="zt-section-head">
+          <div class="zt-eyebrow">📞 Contact Us</div>
+          <h2>Get In Touch</h2>
+          <p>Reach us directly on our official pages, or message our order support chat</p>
+        </div>
+        <div class="zt-contact-grid" style="max-width:560px;margin:0 auto;">
+          <div class="zt-contact-card">
+            <div class="zt-cic">📘</div>
+            <div class="zt-cname">Facebook</div>
+            <div class="zt-chandle">Zyrtec TOPUP</div>
+            <a class="zt-btn zt-btn-glow" href="${TOPUP_FACEBOOK_URL}" target="_blank" rel="noopener">📘 CONTACT US ON FACEBOOK</a>
+          </div>
+          <div class="zt-contact-card">
+            <div class="zt-cic">🎵</div>
+            <div class="zt-cname">TikTok</div>
+            <div class="zt-chandle">ZYRTEC TOPUP CENTER<br>@neplux_52</div>
+            <a class="zt-btn zt-btn-glow" href="https://www.tiktok.com/@neplux_52" target="_blank" rel="noopener">Follow Us</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="zt-footer">
+        <div class="zt-fbrand">ZYRTEC TOPUP CENTER</div>
+        <div class="zt-ftag">FAST | SAFE | TRUSTED</div>
+        <div class="zt-flinks">
+          <a href="${TOPUP_FACEBOOK_URL}" target="_blank" rel="noopener">Facebook: Contact Us</a>
+          <a href="https://www.tiktok.com/@neplux_52" target="_blank" rel="noopener">TikTok: ZYRTEC TOPUP CENTER (@neplux_52)</a>
+        </div>
+      </div>
+
+    </div>
+  </div>`;
+};
+
+/* ============================= MY ORDERS (customer order history) ============================= */
+routes.myorders = async ()=>{
+  if(!currentUser) return go('login');
+  const app = document.getElementById('app');
+  app.innerHTML = `<div class="view">
+    <div class="section-head"><div><span class="hud-label">Account</span><h2>My Orders</h2></div></div>
+    <div id="moList" class="empty">Loading your orders…</div>
+  </div>`;
+  const keys = await sList('orders:', true);
+  const mine = [];
+  for(const k of keys){ const o = await sGet(k, true); if(o && o.customerUsername===currentUser.username) mine.push(o); }
+  mine.sort((a,b)=>b.createdAt-a.createdAt);
+  const list = document.getElementById('moList');
+  if(!list) return;
+  list.outerHTML = mine.length ? `
+    <div class="hud-panel" id="moList" style="padding:0;overflow-x:auto;">
+    <table class="wc-admin-table"><thead><tr><th>Order ID</th><th>Package</th><th>Diamonds</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead><tbody>
+    ${mine.map(o=>`<tr>
+      <td>${esc(o.id)}</td><td>${esc(o.packageLabel)}</td><td>${esc(String(o.quantity))}</td><td>Rs.${esc(String(o.packagePrice))}</td>
+      <td><span class="order-status-tag ${statusClass(o.status)}">${esc(o.status)}</span></td>
+      <td>${new Date(o.createdAt).toLocaleString()}</td>
+    </tr>`).join('')}
+    </tbody></table></div>` :
+    `<div class="empty" id="moList"><b>No orders yet</b>Place your first order from the Diamond or Zyrtec Topup Center.</div>`;
+};
+
+/* ============================= CONTACT PAGE ============================= */
+routes.contact = ()=>{
+  document.getElementById('app').innerHTML = `<div class="view" style="max-width:560px;margin:0 auto;">
+    <div class="section-head"><div><span class="hud-label">Get In Touch</span><h2>Contact Us</h2></div></div>
+    <div class="hud-panel" style="text-align:center;">
+      <p style="color:var(--text-dim);margin-bottom:20px;">Fastest way to reach us for order support, payment verification, or general questions is Facebook Messenger.</p>
+      <a class="btn btn-fire" style="text-decoration:none;display:inline-block;margin-bottom:12px;" href="${TOPUP_FACEBOOK_URL}" target="_blank" rel="noopener">📘 CONTACT US ON FACEBOOK</a>
+      <p class="small-note">You can also use the 💬 chat bubble in the corner of the screen to message our support team directly, once you're logged in.</p>
+    </div>
+  </div>`;
+};
+
+/* ============================= TOPUP ADMIN — ORDER MANAGEMENT ============================= */
+let toAdminSearch = '';
+function topupAdminTabsHtml(active){
+  return `<div class="wc-tabs">
+    <div class="wc-tab ${active==='orders'?'active':''}" onclick="go('topupadmin')">Orders</div>
+    <div class="wc-tab ${active==='chats'?'active':''}" onclick="go('topupadminchats')">Support Chats</div>
+  </div>`;
+}
+routes.topupadmin = async ()=>{
+  if(!currentUser || !TOPUP_ADMIN_USERNAMES.includes(currentUser.username)){ toast('Admin access only'); return go('dashboard'); }
+  const keys = await sList('orders:', true);
+  const orders = [];
+  for(const k of keys){ const o = await sGet(k, true); if(o) orders.push(o); }
+  orders.sort((a,b)=>b.createdAt-a.createdAt);
+  window._toOrdersCache = orders;
+  renderTopupAdminList(orders);
+};
+function renderTopupAdminList(orders){
+  const app = document.getElementById('app');
+  const q = (toAdminSearch||'').toLowerCase();
+  const filtered = q ? orders.filter(o=> (o.id||'').toLowerCase().includes(q) || (o.gameUid||'').toLowerCase().includes(q) || (o.customerEmail||'').toLowerCase().includes(q)) : orders;
+  app.innerHTML = `<div class="view">
+    <div class="section-head">
+      <div><span class="hud-label">Topup Admin</span><h2>Order Management</h2></div>
+      <div style="font-size:13px;color:var(--text-dim)">Total Orders: <b style="color:#fff">${orders.length}</b></div>
+    </div>
+    ${topupAdminTabsHtml('orders')}
+    <div class="field" style="max-width:360px;"><input placeholder="Search by Order ID, UID, or Email" value="${esc(toAdminSearch)}" oninput="toAdminSearch=this.value; renderTopupAdminList(window._toOrdersCache)"></div>
+    <div class="hud-panel" style="padding:0;overflow-x:auto;margin-top:14px;">
+    <table class="wc-admin-table"><thead><tr><th>Order ID</th><th>Customer</th><th>Email</th><th>UID</th><th>Package</th><th>Qty</th><th>Amount</th><th>Payment</th><th>Screenshot</th><th>Status</th><th>Date</th><th>Notify</th></tr></thead><tbody>
+    ${filtered.length ? filtered.map(o=>`<tr>
+      <td>${esc(o.id)}</td>
+      <td>${esc(o.customerName)}${o.customerUsername?`<br><span style="color:var(--text-faint)">@${esc(o.customerUsername)}</span>`:'<br><span style="color:var(--text-faint)">guest</span>'}</td>
+      <td>${esc(o.customerEmail)}</td>
+      <td>${esc(o.gameUid)}</td>
+      <td>${esc(o.packageLabel)}</td>
+      <td>${esc(String(o.quantity))}</td>
+      <td>Rs.${esc(String(o.packagePrice))}</td>
+      <td>${esc(o.paymentMethod)}</td>
+      <td>${o.screenshotDataUrl?`<img src="${o.screenshotDataUrl}" style="width:44px;height:44px;object-fit:cover;border-radius:4px;cursor:pointer;" onclick="viewOrderScreenshot('${esc(o.id)}')">`:'—'}</td>
+      <td><select onchange="updateOrderStatus('${esc(o.id)}', this.value)">${ORDER_STATUS_FLOW.map(s=>`<option value="${s}" ${o.status===s?'selected':''}>${s}</option>`).join('')}</select></td>
+      <td>${new Date(o.createdAt).toLocaleDateString()}</td>
+      <td><a class="btn btn-ghost btn-sm" href="${mailtoForOrder(o)}">✉️ Email</a></td>
+    </tr>`).join('') : `<tr><td colspan="12" class="empty">No matching orders.</td></tr>`}
+    </tbody></table></div>
+    <p class="small-note" style="margin-top:14px;max-width:640px;">Automatic Gmail notifications need a real backend (this page is client-only). Use the ✉️ Email button to open a pre-filled email to ${esc(TOPUP_OWNER_EMAIL)} for any order.</p>
+  </div>`;
+}
+async function updateOrderStatus(id, status){
+  const o = await sGet('orders:'+id, true);
+  if(!o) return;
+  o.status = status;
+  await sSet('orders:'+id, o, true);
+  toast('Order '+id+' marked '+status);
+}
+function viewOrderScreenshot(id){
+  const o = (window._toOrdersCache||[]).find(x=>x.id===id);
+  if(!o) return;
+  openModal(`<div class="hud-label">Payment Screenshot</div><h2 style="margin-bottom:14px;">${esc(o.id)}</h2><img src="${o.screenshotDataUrl}" style="width:100%;border-radius:8px;">`);
+}
+
+/* ============================= TOPUP ADMIN — SUPPORT CHAT INBOX ============================= */
+routes.topupadminchats = async ()=>{
+  if(!currentUser || !TOPUP_ADMIN_USERNAMES.includes(currentUser.username)){ toast('Admin access only'); return go('dashboard'); }
+  const keys = await sList('supportchat:', true);
+  const app = document.getElementById('app');
+  app.innerHTML = `<div class="view">
+    <div class="section-head"><div><span class="hud-label">Topup Admin</span><h2>Support Chats</h2></div></div>
+    ${topupAdminTabsHtml('chats')}
+    <div style="display:grid;grid-template-columns:220px 1fr;gap:16px;">
+      <div class="hud-panel" style="padding:8px;max-height:420px;overflow-y:auto;">
+        ${keys.length ? keys.map(k=>{ const u=k.replace('supportchat:',''); return `<div class="nav-link" style="display:block;padding:10px;" onclick="scAdminOpen('${esc(u)}')">@${esc(u)}</div>`; }).join('') : `<div class="empty">No conversations yet.</div>`}
+      </div>
+      <div class="hud-panel" id="scAdminPane"><div class="empty">Select a conversation.</div></div>
+    </div>
+  </div>`;
+};
+async function scAdminOpen(username){
+  const pane = document.getElementById('scAdminPane');
+  window._scAdminUser = username;
+  const thread = await sGet('supportchat:'+username, true) || {messages:[]};
+  pane.innerHTML = `<div style="font-weight:700;margin-bottom:10px;">@${esc(username)}</div>
+    <div id="scAdminMsgs" style="max-height:340px;overflow-y:auto;margin-bottom:10px;">
+    ${thread.messages.length ? thread.messages.map(m=>`<div class="sc-msg ${m.from==='admin'?'sc-msg-admin':'sc-msg-me'}"><div class="sc-msg-author">${m.from==='admin'?'You (Support)':'@'+esc(username)}</div><div class="sc-msg-text">${esc(m.text)}</div></div>`).join('') : '<div class="empty">No messages yet.</div>'}
+    </div>
+    <div class="sc-input-row"><input id="scAdminInput" placeholder="Reply…" onkeydown="if(event.key==='Enter') scAdminSend()"><button class="btn btn-fire btn-sm" onclick="scAdminSend()">Send</button></div>`;
+}
+async function scAdminSend(){
+  const username = window._scAdminUser;
+  const input = document.getElementById('scAdminInput');
+  const text = input.value.trim();
+  if(!text || !username) return;
+  const key = 'supportchat:'+username;
+  const thread = await sGet(key, true) || {messages:[]};
+  thread.messages.push({from:'admin', text, ts:Date.now()});
+  await sSet(key, thread, true);
+  input.value='';
+  scAdminOpen(username);
+}
+
+/* ============================= DISCORD-STYLE SUPPORT CHAT WIDGET (text messages only) ============================= */
+let scOpenState = false;
+let scPollTimer = null;
+function scToggle(){
+  scOpenState = !scOpenState;
+  renderScWidget();
+  clearInterval(scPollTimer);
+  if(scOpenState){ scLoadThread(); scPollTimer = setInterval(scLoadThread, 4000); }
+}
+function renderScWidget(){
+  let root = document.getElementById('scWidgetRoot');
+  if(!root){ root = document.createElement('div'); root.id='scWidgetRoot'; document.body.appendChild(root); }
+  if(!scOpenState){
+    root.innerHTML = `<div class="sc-fab" onclick="scToggle()" title="Chat with Zyrtec Support">💬</div>`;
+    return;
+  }
+  if(!currentUser){
+    root.innerHTML = `<div class="sc-panel"><div class="sc-head"># zyrtec-support <span onclick="scToggle()" style="cursor:pointer;float:right;">✕</span></div>
+      <div class="sc-body"><div class="empty" style="padding:20px;">Log in to chat with support.<br><button class="btn btn-fire btn-sm" style="margin-top:10px;" onclick="scToggle();go('login')">Log In</button></div></div></div>`;
+    return;
+  }
+  root.innerHTML = `<div class="sc-panel">
+    <div class="sc-head"># zyrtec-support <span onclick="scToggle()" style="cursor:pointer;float:right;">✕</span></div>
+    <div class="sc-body" id="scMsgs"><div class="empty" style="padding:20px;">Loading…</div></div>
+    <div class="sc-input-row"><input id="scInput" placeholder="Message support…" onkeydown="if(event.key==='Enter') scSend()"><button class="btn btn-fire btn-sm" onclick="scSend()">Send</button></div>
+  </div>`;
+}
+async function scLoadThread(){
+  if(!currentUser || !scOpenState) return;
+  const thread = await sGet('supportchat:'+currentUser.username, true) || {messages:[]};
+  const box = document.getElementById('scMsgs');
+  if(!box) return;
+  box.innerHTML = thread.messages.length ? thread.messages.map(m=>`
+    <div class="sc-msg ${m.from==='admin'?'sc-msg-admin':'sc-msg-me'}">
+      <div class="sc-msg-author">${m.from==='admin'?'Zyrtec Support':'You'}</div>
+      <div class="sc-msg-text">${esc(m.text)}</div>
+    </div>`).join('') : `<div class="empty" style="padding:20px;">Say hi to Zyrtec Support 👋</div>`;
+  box.scrollTop = box.scrollHeight;
+}
+async function scSend(){
+  const input = document.getElementById('scInput');
+  const text = input.value.trim();
+  if(!text || !currentUser) return;
+  const key = 'supportchat:'+currentUser.username;
+  const thread = await sGet(key, true) || {messages:[]};
+  thread.messages.push({from:'customer', text, ts:Date.now()});
+  await sSet(key, thread, true);
+  input.value='';
+  scLoadThread();
+}
+
+/* ============================= LOGIN ============================= */
+routes.login = ()=>{
+  document.getElementById('app').innerHTML = `
+  <div class="view" style="max-width:420px;margin:40px auto;">
+    <div class="hud-panel">
+      <div class="hud-label">Access Terminal</div>
+      <h2 style="margin-bottom:20px;">Log In</h2>
+      <div class="field"><label>Username</label><input id="liUser" placeholder="your username"></div>
+      <div class="field"><label>Password</label><input id="liPass" type="password" placeholder="••••••••"></div>
+      <button class="btn btn-fire" style="width:100%" onclick="doLogin()">Log In</button>
+      <p class="small-note">No account? <a style="color:var(--fire);cursor:pointer" onclick="go('signup')">Sign up for free</a></p>
+    </div>
+  </div>`;
+};
+async function doLogin(){
+  const u = document.getElementById('liUser').value.trim().toLowerCase();
+  const p = document.getElementById('liPass').value;
+  if(!u||!p) return toast('Enter username and password');
+  const player = await sGet('players:'+u);
+  if(!player || !(await verifyPassword(p, player))) return toast('Invalid username or password');
+  currentUser = player;
+  await sSet('session:user', {username:u}, false);
+  renderNav(); await refreshBadges(); startWcGlobalListener();
+  toast('Welcome back, '+player.username+'!');
+  go('dashboard');
+}
+
+/* ============================= SIGNUP (2-step) ============================= */
+let signupStep = 1;
+let signupData = {};
+routes.signup = ()=>{
+  signupStep = 1; signupData = {};
+  renderSignup();
+};
+function renderSignup(){
+  const app = document.getElementById('app');
+  const dots = `<div class="step-indicator"><div class="step-dot ${signupStep>=1?'active':''}"></div><div class="step-dot ${signupStep>=2?'active':''}"></div></div>`;
+  if(signupStep===1){
+    app.innerHTML = `
+    <div class="view" style="max-width:460px;margin:40px auto;">
+      <div class="hud-panel">
+        <div class="hud-label">Step 1 of 2</div>
+        <h2 style="margin-bottom:14px;">Create Account</h2>
+        ${dots}
+        <div class="field"><label>Full Name</label><input id="suName" placeholder="your full name"></div>
+        <div class="field"><label>Email</label><input id="suEmail" type="email" placeholder="you@example.com"></div>
+        <div class="field"><label>Username</label><input id="suUser" placeholder="unique username"></div>
+        <div class="field"><label>Password</label><input id="suPass" type="password" placeholder="choose a password"></div>
+        <button class="btn btn-fire" style="width:100%" onclick="signupNext()">Continue →</button>
+        <p class="small-note">Already registered? <a style="color:var(--fire);cursor:pointer" onclick="go('login')">Log in</a></p>
+      </div>
+    </div>`;
+  } else {
+    app.innerHTML = `
+    <div class="view" style="max-width:520px;margin:40px auto;">
+      <div class="hud-panel">
+        <div class="hud-label">Step 2 of 2</div>
+        <h2 style="margin-bottom:14px;">Player Profile</h2>
+        ${dots}
+        <div class="grid grid-2">
+          <div class="field"><label>Free Fire UID</label><input id="suUid" placeholder="e.g. 123456789"></div>
+          <div class="field"><label>In-Game Name (IGN)</label><input id="suIgn" placeholder="your IGN"></div>
+        </div>
+        <div class="grid grid-2">
+          <div class="field"><label>Role</label>
+            <select id="suRole">${ROLES.map(r=>`<option value="${r}">${r}</option>`).join('')}</select>
+          </div>
+          <div class="field"><label>Country / City</label><input id="suLoc" placeholder="e.g. Nepalgunj, Nepal"></div>
+        </div>
+        <div class="field"><label>Profile photo URL (optional)</label><input id="suPhoto" placeholder="https://..."></div>
+        <div class="field"><label>Bio</label><textarea id="suBio" placeholder="Tell squads about your playstyle..."></textarea></div>
+        <div style="display:flex;gap:10px;">
+          <button class="btn btn-ghost" onclick="signupStep=1;renderSignup();">← Back</button>
+          <button class="btn btn-fire" style="flex:1" onclick="signupFinish()">Create Account</button>
+        </div>
+      </div>
+    </div>`;
+  }
+}
+function signupNext(){
+  const name = document.getElementById('suName').value.trim();
+  const email = document.getElementById('suEmail').value.trim();
+  const u = document.getElementById('suUser').value.trim().toLowerCase();
+  const p = document.getElementById('suPass').value;
+  if(!name||!email||!u||!p) return toast('Name, email, username, and password are all required');
+  if(!/^\S+@\S+\.\S+$/.test(email)) return toast('Enter a valid email address');
+  signupData.name=name; signupData.email=email; signupData.username=u; signupData.password=p;
+  signupStep=2; renderSignup();
+}
+async function signupFinish(){
+  const existing = await sGet('players:'+signupData.username);
+  if(existing) return toast('Username already taken — go back and pick another');
+  const passwordSalt = randomSalt();
+  const passwordHash = await hashPassword(signupData.password, passwordSalt);
+  const player = {
+    username: signupData.username,
+    name: signupData.name,
+    email: signupData.email,
+    passwordSalt, passwordHash,
+    ffuid: document.getElementById('suUid').value.trim(),
+    ign: document.getElementById('suIgn').value.trim() || signupData.username,
+    role: document.getElementById('suRole').value,
+    location: document.getElementById('suLoc').value.trim(),
+    photo: document.getElementById('suPhoto').value.trim(),
+    bio: document.getElementById('suBio').value.trim(),
+    teamId: null,
+    achievements: [],
+    social: {},
+    createdAt: Date.now()
+  };
+  await sSet('players:'+player.username, player);
+  currentUser = player;
+  await sSet('session:user', {username:player.username}, false);
+  renderNav(); await refreshBadges(); startWcGlobalListener();
+  toast('Account created — welcome to the arena!');
+  go('dashboard');
+}
+
+/* ============================= DASHBOARD ============================= */
+routes.dashboard = async ()=>{
+  if(!currentUser) return go('login');
+  const app = document.getElementById('app');
+  let team = null;
+  if(currentUser.teamId) team = await sGet('teams:'+currentUser.teamId);
+  const notifs = (await sGet('notifications:'+currentUser.username) || []).slice(-4).reverse();
+
+  app.innerHTML = `
+  <div class="view">
+    <div class="section-head">
+      <div><span class="hud-label">Command Center</span><h2>Welcome, ${esc(currentUser.ign)}</h2></div>
+      <div style="display:flex;gap:10px;">
+        <button class="btn btn-ghost btn-sm" onclick="viewPlayerProfile('${currentUser.username}')">Edit Profile</button>
+        ${team? `<button class="btn btn-ghost btn-sm" onclick="viewTeam('${team.id}')">My Team</button>` : `<button class="btn btn-fire btn-sm" onclick="openCreateTeamModal()">Create Team</button>`}
+      </div>
+    </div>
+    <div class="grid grid-2">
+      <div class="hud-panel">
+        <div class="hud-label">Player Card</div>
+        <div class="profile-header" style="margin-bottom:0;">
+          <img class="avatar" style="width:76px;height:76px" src="${currentUser.photo || avatarDataUri(currentUser.ign)}" onerror="this.src=avatarDataUri('${esc(currentUser.ign)}')">
+          <div>
+            <h2 style="font-size:20px;">${esc(currentUser.ign)}</h2>
+            <div class="pc-sub">@${esc(currentUser.username)} · UID ${esc(currentUser.ffuid||'—')}</div>
+            ${currentUser.name||currentUser.email?`<div class="pc-sub">${esc(currentUser.name||'')}${currentUser.name&&currentUser.email?' · ':''}${esc(currentUser.email||'')}</div>`:''}
+            <div class="pill-row"><span class="role-tag role-${currentUser.role}">${currentUser.role}</span>${team?`<span class="role-tag" style="background:rgba(242,183,5,.15);color:var(--gold)">${esc(team.name)}</span>`:'<span class="role-tag" style="background:rgba(138,147,166,.15);color:var(--text-faint)">No Team</span>'}</div>
+          </div>
+        </div>
+      </div>
+      <div class="hud-panel">
+        <div class="hud-label">Recent Alerts</div>
+        ${notifs.length? notifs.map(n=>`<div class="notif-item ${n.read?'':'unread'}" style="padding:8px 0;border:none;"><div class="notif-dot ${n.read?'read':''}"></div><div><div class="notif-text">${esc(n.text)}</div><div class="notif-time">${timeAgo(n.ts)}</div></div></div>`).join('') : `<p class="small-note">No alerts yet.</p>`}
+        <button class="btn btn-ghost btn-sm" style="margin-top:8px" onclick="go('notifications')">View all</button>
+      </div>
+    </div>
+    <div style="height:18px"></div>
+    <div class="grid grid-3">
+      <div class="hud-panel" style="cursor:pointer" onclick="go('search')"><div class="hud-label">Scout</div><h3>Find Players & Teams</h3><p class="small-note">Search by IGN, UID, or role.</p></div>
+      <div class="hud-panel" style="cursor:pointer" onclick="go('messages')"><div class="hud-label">Comms</div><h3>Messages</h3><p class="small-note">${unreadMsgCount} unread thread${unreadMsgCount===1?'':'s'}.</p></div>
+      <div class="hud-panel" style="cursor:pointer" onclick="go('notifications')"><div class="hud-label">Radar</div><h3>Notifications</h3><p class="small-note">${unreadNotifCount} new update${unreadNotifCount===1?'':'s'}.</p></div>
+    </div>
+  </div>`;
+};
+
+/* ============================= PLAYER PROFILE ============================= */
+async function viewPlayerProfile(username){ go('profile', username); }
+routes.profile = async (username)=>{
+  const app = document.getElementById('app');
+  const player = await sGet('players:'+username);
+  if(!player){ app.innerHTML = '<div class="empty"><b>Player not found</b></div>'; return; }
+  const isMe = currentUser && currentUser.username===username;
+  let team = player.teamId ? await sGet('teams:'+player.teamId) : null;
+  let pendingReq = false;
+  if(currentUser && !isMe){
+    const reqs = await sGet('joinrequests:incoming:'+username) || [];
+  }
+  app.innerHTML = `
+  <div class="view">
+    <div class="hud-panel">
+      <div class="profile-header">
+        <img class="avatar" src="${player.photo || avatarDataUri(player.ign)}" onerror="this.src=avatarDataUri('${esc(player.ign)}')">
+        <div style="flex:1">
+          <h2>${esc(player.ign)}</h2>
+          <div class="pc-sub">@${esc(player.username)} · Free Fire UID: ${esc(player.ffuid||'—')} ${player.location?'· '+esc(player.location):''}</div>
+          <div class="pill-row">
+            <span class="role-tag role-${player.role}">${player.role}</span>
+            ${team? `<span class="role-tag" style="background:rgba(242,183,5,.15);color:var(--gold);cursor:pointer" onclick="viewTeam('${team.id}')">${esc(team.name)}</span>` : `<span class="role-tag" style="background:rgba(138,147,166,.15);color:var(--text-faint)">Free Agent</span>`}
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          ${isMe? `<button class="btn btn-fire btn-sm" onclick="openEditProfileModal()">Edit Profile</button>`
+                : currentUser ? `
+                  <button class="btn btn-fire btn-sm" onclick="openMessageModal('p:${player.username}','${esc(player.ign)}')">Message</button>
+                  ${!player.teamId && currentUser.teamId && isCaptain(currentUser)? `<button class="btn btn-cyan btn-sm" onclick="openInviteToTeamModal('${player.username}')">Invite to Team</button>`:''}
+                `: `<button class="btn btn-ghost btn-sm" onclick="go('login')">Log in to interact</button>`}
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="grid grid-2">
+        <div>
+          <div class="hud-label">Bio</div>
+          <p style="margin:8px 0 16px;color:var(--text-dim);line-height:1.6;">${esc(player.bio) || 'No bio yet.'}</p>
+          <div class="hud-label">Achievements</div>
+          <ul class="achlist">
+            ${(player.achievements||[]).length? player.achievements.map((a,i)=>`<li><span>🏆 ${esc(a)}</span>${isMe?`<span style="cursor:pointer;color:var(--danger)" onclick="removeAchievement(${i})">✕</span>`:''}</li>`).join('') : '<li style="border:none;color:var(--text-faint)">None listed.</li>'}
+          </ul>
+          ${isMe? `<div style="display:flex;gap:8px;margin-top:10px;"><input id="newAch" placeholder="e.g. Booyah Cup Regional Finalist" style="flex:1"><button class="btn btn-ghost btn-sm" onclick="addAchievement()">Add</button></div>`:''}
+        </div>
+        <div>
+          <div class="hud-label">Social Links</div>
+          <div class="social-row" style="margin:8px 0 16px;">
+            ${player.social && (player.social.instagram||player.social.youtube||player.social.discord) ?
+              `${player.social.instagram?`<a href="${esc(player.social.instagram)}" target="_blank">Instagram ↗</a>`:''}
+               ${player.social.youtube?`<a href="${esc(player.social.youtube)}" target="_blank">YouTube ↗</a>`:''}
+               ${player.social.discord?`<span>Discord: ${esc(player.social.discord)}</span>`:''}`
+              : '<p class="small-note">No social links added.</p>'}
+          </div>
+          ${team? `<div class="hud-label">Team</div>
+            <div class="team-card" style="margin-top:8px" onclick="viewTeam('${team.id}')">
+              <div class="team-top"><img class="avatar" src="${team.logo||avatarDataUri(team.name)}" onerror="this.src=avatarDataUri('${esc(team.name)}')"><div><div class="team-name">${esc(team.name)}</div><div class="team-meta">${(team.members||[]).length} member(s)</div></div></div>
+            </div>` : ''}
+        </div>
+      </div>
+    </div>
+  </div>`;
+};
+function isCaptain(player){ return false; } // set dynamically below via async wrapper
+async function openInviteToTeamModal(username){
+  const team = await sGet('teams:'+currentUser.teamId);
+  if(!team || team.owner!==currentUser.username) return toast('Only the captain can invite players');
+  await sendJoinInvite(team.id, username);
+}
+
+async function addAchievement(){
+  const val = document.getElementById('newAch').value.trim();
+  if(!val) return;
+  currentUser.achievements = currentUser.achievements||[];
+  currentUser.achievements.push(val);
+  await sSet('players:'+currentUser.username, currentUser);
+  toast('Achievement added');
+  viewPlayerProfile(currentUser.username);
+}
+async function removeAchievement(i){
+  currentUser.achievements.splice(i,1);
+  await sSet('players:'+currentUser.username, currentUser);
+  viewPlayerProfile(currentUser.username);
+}
+
+function openEditProfileModal(){
+  const p = currentUser;
+  openModal(`
+    <h3>Edit Profile</h3>
+    <div class="grid grid-2">
+      <div class="field"><label>IGN</label><input id="epIgn" value="${esc(p.ign)}"></div>
+      <div class="field"><label>Free Fire UID</label><input id="epUid" value="${esc(p.ffuid||'')}"></div>
+    </div>
+    <div class="grid grid-2">
+      <div class="field"><label>Role</label><select id="epRole">${ROLES.map(r=>`<option ${p.role===r?'selected':''}>${r}</option>`).join('')}</select></div>
+      <div class="field"><label>Country / City</label><input id="epLoc" value="${esc(p.location||'')}"></div>
+    </div>
+    <div class="field"><label>Profile photo URL</label><input id="epPhoto" value="${esc(p.photo||'')}"></div>
+    <div class="field"><label>Bio</label><textarea id="epBio">${esc(p.bio||'')}</textarea></div>
+    <div class="grid grid-2">
+      <div class="field"><label>Instagram URL</label><input id="epIg" value="${esc(p.social?.instagram||'')}"></div>
+      <div class="field"><label>YouTube URL</label><input id="epYt" value="${esc(p.social?.youtube||'')}"></div>
+    </div>
+    <div class="field"><label>Discord tag</label><input id="epDc" value="${esc(p.social?.discord||'')}"></div>
+    <div class="field"><label>New password (leave blank to keep current)</label><input id="epPass" type="password" placeholder="••••••••"></div>
+    <button class="btn btn-fire" style="width:100%" onclick="saveProfileEdit()">Save Changes</button>
+  `);
+}
+async function saveProfileEdit(){
+  currentUser.ign = document.getElementById('epIgn').value.trim() || currentUser.ign;
+  currentUser.ffuid = document.getElementById('epUid').value.trim();
+  currentUser.role = document.getElementById('epRole').value;
+  currentUser.location = document.getElementById('epLoc').value.trim();
+  currentUser.photo = document.getElementById('epPhoto').value.trim();
+  currentUser.bio = document.getElementById('epBio').value.trim();
+  currentUser.social = { instagram: document.getElementById('epIg').value.trim(), youtube: document.getElementById('epYt').value.trim(), discord: document.getElementById('epDc').value.trim() };
+  const newPass = document.getElementById('epPass').value;
+  if(newPass){
+    currentUser.passwordSalt = randomSalt();
+    currentUser.passwordHash = await hashPassword(newPass, currentUser.passwordSalt);
+    delete currentUser.password; // remove any legacy plain-text password
+  }
+  await sSet('players:'+currentUser.username, currentUser);
+  closeModal(); toast('Profile updated'); viewPlayerProfile(currentUser.username);
+}
+
+/* ============================= TEAMS ============================= */
+function openCreateTeamModal(){
+  if(currentUser.teamId) return toast('You are already in a team');
+  openModal(`
+    <h3>Create Team</h3>
+    <div class="field"><label>Team Name</label><input id="ctName" placeholder="e.g. Blaze Wolves"></div>
+    <div class="field"><label>Team Logo URL (optional)</label><input id="ctLogo" placeholder="https://..."></div>
+    <div class="field"><label>Description</label><textarea id="ctDesc" placeholder="Team goals, playstyle, recruitment status..."></textarea></div>
+    <button class="btn btn-fire" style="width:100%" onclick="createTeam()">Create Team</button>
+  `);
+}
+async function createTeam(){
+  const name = document.getElementById('ctName').value.trim();
+  if(!name) return toast('Team name required');
+  const id = uid('team');
+  const team = {
+    id, name,
+    logo: document.getElementById('ctLogo').value.trim(),
+    description: document.getElementById('ctDesc').value.trim(),
+    owner: currentUser.username,
+    members: [currentUser.username],
+    createdAt: Date.now()
+  };
+  await sSet('teams:'+id, team);
+  currentUser.teamId = id;
+  await sSet('players:'+currentUser.username, currentUser);
+  closeModal(); toast('Team created! You are the captain.');
+  viewTeam(id);
+}
+async function viewTeam(teamId){ go('team', teamId); }
+routes.team = async (teamId)=>{
+  const app = document.getElementById('app');
+  const team = await sGet('teams:'+teamId);
+  if(!team){ app.innerHTML = '<div class="empty"><b>Team not found</b></div>'; return; }
+  const isCaptainHere = currentUser && currentUser.username===team.owner;
+  const isMember = currentUser && (team.members||[]).includes(currentUser.username);
+  const members = [];
+  for(const m of team.members||[]) { const pl = await sGet('players:'+m); if(pl) members.push(pl); }
+  const pendingRequests = isCaptainHere ? (await sGet('joinrequests:byteam:'+teamId) || []).filter(r=>r.status==='pending') : [];
+
+  app.innerHTML = `
+  <div class="view">
+    <div class="hud-panel">
+      <div class="profile-header">
+        <img class="avatar" src="${team.logo||avatarDataUri(team.name)}" onerror="this.src=avatarDataUri('${esc(team.name)}')">
+        <div style="flex:1">
+          <h2>${esc(team.name)}</h2>
+          <div class="pc-sub">Captain: ${esc(team.owner)} · ${members.length} member(s)</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          ${isCaptainHere? `<button class="btn btn-fire btn-sm" onclick="openEditTeamModal('${team.id}')">Edit Team</button>` : ''}
+          ${currentUser && !isMember && !currentUser.teamId ? `<button class="btn btn-fire btn-sm" onclick="requestJoinTeam('${team.id}')">Request to Join</button>` : ''}
+          ${currentUser && !isMember ? `<button class="btn btn-ghost btn-sm" onclick="openMessageModal('t:${team.id}','${esc(team.name)}')">Message Team</button>` : ''}
+        </div>
+      </div>
+      <div class="divider"></div>
+      <p style="color:var(--text-dim);line-height:1.6;max-width:640px;">${esc(team.description)||'No description yet.'}</p>
+
+      ${isCaptainHere && pendingRequests.length? `
+        <div class="divider"></div>
+        <div class="hud-label">Join Requests (${pendingRequests.length})</div>
+        <div style="margin-top:10px;display:flex;flex-direction:column;gap:8px;">
+        ${(await Promise.all(pendingRequests.map(async r=>{
+            const pl = await sGet('players:'+r.playerUsername);
+            return `<div class="roster-row" style="border:1px solid var(--border);border-radius:4px;padding:10px;">
+              <div style="display:flex;gap:10px;align-items:center;">
+                <img class="avatar" style="width:36px;height:36px" src="${pl?.photo||avatarDataUri(pl?.ign||r.playerUsername)}" onerror="this.src=avatarDataUri('${r.playerUsername}')">
+                <div><b>${esc(pl?.ign||r.playerUsername)}</b><div class="pc-sub">@${esc(r.playerUsername)} · ${esc(pl?.role||'')}</div></div>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button class="btn btn-cyan btn-sm" onclick="respondJoinRequest('${r.id}',true)">Accept</button>
+                <button class="btn btn-danger btn-sm" onclick="respondJoinRequest('${r.id}',false)">Reject</button>
+              </div>
+            </div>`;
+        }))).join('')}
+        </div>` : ''}
+
+      <div class="divider"></div>
+      <div class="hud-label">Roster</div>
+      <div style="margin-top:8px;">
+        ${members.map(m=>`
+          <div class="roster-row">
+            <div style="display:flex;gap:10px;align-items:center;cursor:pointer" onclick="viewPlayerProfile('${m.username}')">
+              <img class="avatar" src="${m.photo||avatarDataUri(m.ign)}" onerror="this.src=avatarDataUri('${esc(m.ign)}')">
+              <div><b>${esc(m.ign)}</b> ${m.username===team.owner?'<span class="role-tag" style="background:rgba(242,183,5,.15);color:var(--gold)">Captain</span>':''}
+                <div class="pc-sub"><span class="role-tag role-${m.role}">${m.role}</span></div></div>
+            </div>
+            ${isCaptainHere && m.username!==team.owner ? `<button class="btn btn-danger btn-sm" onclick="removeFromTeam('${team.id}','${m.username}')">Remove</button>` : ''}
+          </div>`).join('')}
+      </div>
+    </div>
+  </div>`;
+};
+function openEditTeamModal(teamId){
+  sGet('teams:'+teamId).then(team=>{
+    openModal(`
+      <h3>Edit Team</h3>
+      <div class="field"><label>Team Name</label><input id="etName" value="${esc(team.name)}"></div>
+      <div class="field"><label>Logo URL</label><input id="etLogo" value="${esc(team.logo||'')}"></div>
+      <div class="field"><label>Description</label><textarea id="etDesc">${esc(team.description||'')}</textarea></div>
+      <button class="btn btn-fire" style="width:100%" onclick="saveTeamEdit('${teamId}')">Save Changes</button>
+    `);
+  });
+}
+async function saveTeamEdit(teamId){
+  const team = await sGet('teams:'+teamId);
+  team.name = document.getElementById('etName').value.trim() || team.name;
+  team.logo = document.getElementById('etLogo').value.trim();
+  team.description = document.getElementById('etDesc').value.trim();
+  await sSet('teams:'+teamId, team);
+  closeModal(); toast('Team updated'); viewTeam(teamId);
+}
+async function requestJoinTeam(teamId){
+  if(!currentUser) return go('login');
+  if(currentUser.teamId) return toast('Leave your current team first');
+  const existing = (await sGet('joinrequests:byteam:'+teamId) || []).find(r=>r.playerUsername===currentUser.username && r.status==='pending');
+  if(existing) return toast('You already have a pending request to this team');
+  const req = { id: uid('req'), teamId, playerUsername: currentUser.username, status:'pending', createdAt: Date.now() };
+  const list = await sGet('joinrequests:byteam:'+teamId) || [];
+  list.push(req);
+  await sSet('joinrequests:byteam:'+teamId, list);
+  const team = await sGet('teams:'+teamId);
+  await pushNotification(team.owner, `${currentUser.ign} (@${currentUser.username}) requested to join ${team.name}.`);
+  toast('Join request sent to captain');
+  viewTeam(teamId);
+}
+async function sendJoinInvite(teamId, username){
+  const team = await sGet('teams:'+teamId);
+  await pushNotification(username, `Captain of ${team.name} invited you to join their squad. Visit the team page to request joining.`);
+  toast('Invite notification sent');
+}
+async function respondJoinRequest(reqId, accept){
+  // find request across the captain's team
+  const team = await sGet('teams:'+currentUser.teamId);
+  const list = await sGet('joinrequests:byteam:'+team.id) || [];
+  const req = list.find(r=>r.id===reqId);
+  if(!req) return;
+  req.status = accept? 'accepted' : 'rejected';
+  await sSet('joinrequests:byteam:'+team.id, list);
+  if(accept){
+    const player = await sGet('players:'+req.playerUsername);
+    if(player.teamId) { await pushNotification(req.playerUsername, `Your request to join ${team.name} was accepted, but you're already on a team.`); }
+    else {
+      team.members = team.members||[]; team.members.push(req.playerUsername);
+      await sSet('teams:'+team.id, team);
+      player.teamId = team.id;
+      await sSet('players:'+player.username, player);
+      await pushNotification(req.playerUsername, `Your request to join ${team.name} was accepted! Welcome to the squad.`);
+    }
+  } else {
+    await pushNotification(req.playerUsername, `Your request to join ${team.name} was rejected.`);
+  }
+  toast(accept? 'Player accepted into team' : 'Request rejected');
+  viewTeam(team.id);
+}
+async function removeFromTeam(teamId, username){
+  const team = await sGet('teams:'+teamId);
+  team.members = (team.members||[]).filter(m=>m!==username);
+  await sSet('teams:'+teamId, team);
+  const player = await sGet('players:'+username);
+  player.teamId = null;
+  await sSet('players:'+username, player);
+  await pushNotification(username, `You were removed from ${team.name} by the captain.`);
+  toast('Player removed from team');
+  viewTeam(teamId);
+}
+
+/* ============================= SEARCH ============================= */
+let searchTab = 'players';
+routes.search = async ()=>{
+  const app = document.getElementById('app');
+  app.innerHTML = `
+  <div class="view">
+    <div class="section-head"><div><span class="hud-label">Scouting Report</span><h2>Search</h2></div></div>
+    <div class="tabs">
+      <div class="tab ${searchTab==='players'?'active':''}" onclick="searchTab='players';renderSearchResults();">Players</div>
+      <div class="tab ${searchTab==='teams'?'active':''}" onclick="searchTab='teams';renderSearchResults();">Teams</div>
+    </div>
+    <div class="grid grid-2" style="margin-bottom:18px;">
+      <input id="searchQ" placeholder="Search by name, IGN, or UID..." oninput="renderSearchResults()">
+      <select id="searchRole" onchange="renderSearchResults()">
+        <option value="">All roles</option>
+        ${ROLES.map(r=>`<option value="${r}">${r}</option>`).join('')}
+      </select>
+    </div>
+    <div id="searchResults" class="grid grid-3"></div>
+  </div>`;
+  renderSearchResults();
+};
+async function renderSearchResults(){
+  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',(i===0&&searchTab==='players')||(i===1&&searchTab==='teams')));
+  const q = (document.getElementById('searchQ')?.value||'').toLowerCase();
+  const roleFilter = document.getElementById('searchRole')?.value||'';
+  const container = document.getElementById('searchResults');
+  container.innerHTML = '<p class="small-note">Searching...</p>';
+  if(searchTab==='players'){
+    const keys = await sList('players:');
+    let players = [];
+    for(const k of keys){ const p = await sGet(k); if(p) players.push(p); }
+    players = players.filter(p =>
+      (!q || p.username.toLowerCase().includes(q) || (p.ign||'').toLowerCase().includes(q) || (p.ffuid||'').includes(q)) &&
+      (!roleFilter || p.role===roleFilter)
+    );
+    container.innerHTML = players.length ? players.map(p=>`
+      <div class="player-card" onclick="viewPlayerProfile('${p.username}')">
+        <img class="avatar" src="${p.photo||avatarDataUri(p.ign)}" onerror="this.src=avatarDataUri('${esc(p.ign)}')">
+        <div>
+          <div class="pc-name">${esc(p.ign)}</div>
+          <div class="pc-sub">@${esc(p.username)} · UID ${esc(p.ffuid||'—')}</div>
+          <span class="role-tag role-${p.role}">${p.role}</span>
+        </div>
+      </div>`).join('') : '<div class="empty"><b>No players found</b>Try a different search term.</div>';
+  } else {
+    const keys = await sList('teams:');
+    let teams = [];
+    for(const k of keys){ const t = await sGet(k); if(t) teams.push(t); }
+    teams = teams.filter(t => !q || t.name.toLowerCase().includes(q));
+    container.innerHTML = teams.length ? teams.map(t=>`
+      <div class="team-card" onclick="viewTeam('${t.id}')">
+        <div class="team-top">
+          <img class="avatar" src="${t.logo||avatarDataUri(t.name)}" onerror="this.src=avatarDataUri('${esc(t.name)}')">
+          <div><div class="team-name">${esc(t.name)}</div><div class="team-meta">${(t.members||[]).length} member(s)</div></div>
+        </div>
+        <p class="small-note">${esc((t.description||'').slice(0,80))}</p>
+      </div>`).join('') : '<div class="empty"><b>No teams found</b>Try a different search term.</div>';
+  }
+}
+
+/* ============================= MESSAGING ============================= */
+function threadKeyFor(idA, idB){ return [idA,idB].sort().join('::'); }
+async function ensureThreadIndex(entityId, threadKey){
+  const list = await sGet('threads:'+entityId) || [];
+  if(!list.includes(threadKey)){ list.push(threadKey); await sSet('threads:'+entityId, list); }
+}
+function openMessageModal(toId, toLabel){
+  if(!currentUser) return go('login');
+  const canSendAsTeam = currentUser.teamId;
+  openModal(`
+    <h3>Message ${esc(toLabel)}</h3>
+    ${canSendAsTeam? `<div class="field"><label>Send as</label><select id="msgAs"><option value="p:${currentUser.username}">Myself (${esc(currentUser.ign)})</option><option value="t:${currentUser.teamId}">My Team</option></select></div>`:''}
+    <div class="field"><label>Message</label><textarea id="msgText" placeholder="Type your message..."></textarea></div>
+    <button class="btn btn-fire" style="width:100%" onclick="sendNewMessage('${toId}')">Send</button>
+  `);
+}
+async function sendNewMessage(toId){
+  const text = document.getElementById('msgText').value.trim();
+  if(!text) return toast('Message cannot be empty');
+  const fromId = document.getElementById('msgAs') ? document.getElementById('msgAs').value : 'p:'+currentUser.username;
+  const tk = threadKeyFor(fromId, toId);
+  const msgs = await sGet('msgs:'+tk) || [];
+  msgs.push({ from: fromId, text, ts: Date.now() });
+  await sSet('msgs:'+tk, msgs);
+  await ensureThreadIndex(fromId, tk); await ensureThreadIndex(toId, tk);
+  // notify recipient(s)
+  if(toId.startsWith('p:')) await pushNotification(toId.slice(2), `New message from ${currentUser.ign}.`);
+  else { const team = await sGet('teams:'+toId.slice(2)); if(team) await pushNotification(team.owner, `New message to ${team.name} from ${currentUser.ign}.`); }
+  closeModal(); toast('Message sent'); go('messages');
+}
+routes.messages = async ()=>{
+  if(!currentUser) return go('login');
+  const app = document.getElementById('app');
+  app.innerHTML = `
+  <div class="view">
+    <div class="section-head"><div><span class="hud-label">Comms Channel</span><h2>Messages</h2></div>
+      <button class="btn btn-fire btn-sm" onclick="openNewMsgSearch()">New Message</button></div>
+    <div class="grid" style="grid-template-columns:280px 1fr;gap:16px;">
+      <div class="hud-panel" style="padding:10px;"><div id="threadList" class="msg-thread-list"></div></div>
+      <div id="chatArea"><div class="empty"><b>Select a conversation</b>Choose a thread on the left.</div></div>
+    </div>
+  </div>`;
+  await renderThreadList();
+};
+function openNewMsgSearch(){
+  openModal(`
+    <h3>Start a Conversation</h3>
+    <div class="field"><label>Search player or team</label><input id="nmQ" oninput="nmSearch()" placeholder="type a name..."></div>
+    <div id="nmResults" style="max-height:280px;overflow-y:auto;"></div>
+  `);
+}
+async function nmSearch(){
+  const q = document.getElementById('nmQ').value.toLowerCase();
+  const res = document.getElementById('nmResults');
+  if(!q){ res.innerHTML=''; return; }
+  const pKeys = await sList('players:'); const tKeys = await sList('teams:');
+  let html='';
+  for(const k of pKeys){ const p = await sGet(k); if(p && p.username!==currentUser.username && (p.username.includes(q)||p.ign.toLowerCase().includes(q))) html+=`<div class="player-card" style="margin-bottom:6px" onclick="closeModal();openMessageModal('p:${p.username}','${esc(p.ign)}')"><img class="avatar" style="width:34px;height:34px" src="${p.photo||avatarDataUri(p.ign)}"><div><div class="pc-name">${esc(p.ign)}</div><div class="pc-sub">Player</div></div></div>`; }
+  for(const k of tKeys){ const t = await sGet(k); if(t && t.name.toLowerCase().includes(q)) html+=`<div class="player-card" style="margin-bottom:6px" onclick="closeModal();openMessageModal('t:${t.id}','${esc(t.name)}')"><img class="avatar" style="width:34px;height:34px" src="${t.logo||avatarDataUri(t.name)}"><div><div class="pc-name">${esc(t.name)}</div><div class="pc-sub">Team</div></div></div>`; }
+  res.innerHTML = html || '<p class="small-note">No matches.</p>';
+}
+async function renderThreadList(){
+  const myId = 'p:'+currentUser.username;
+  let threadKeys = await sGet('threads:'+myId) || [];
+  if(currentUser.teamId){ const teamThreads = await sGet('threads:t:'+currentUser.teamId) || []; threadKeys = [...new Set([...threadKeys,...teamThreads])]; }
+  const listEl = document.getElementById('threadList');
+  if(!threadKeys.length){ listEl.innerHTML = '<p class="small-note" style="padding:10px">No conversations yet.</p>'; return; }
+  let html='';
+  for(const tk of threadKeys){
+    const [a,b] = tk.split('::');
+    const other = (a===myId || a==='t:'+currentUser.teamId) ? b : a;
+    const msgs = await sGet('msgs:'+tk) || [];
+    const last = msgs[msgs.length-1];
+    const label = await entityLabel(other);
+    html += `<div class="thread-item" onclick="openThread('${tk}','${other}')"><div class="tn">${esc(label)}</div><div class="tp">${last?esc(last.text):''}</div></div>`;
+  }
+  listEl.innerHTML = html;
+}
+async function entityLabel(entityId){
+  if(entityId.startsWith('p:')){ const p = await sGet('players:'+entityId.slice(2)); return p? p.ign : entityId.slice(2); }
+  else { const t = await sGet('teams:'+entityId.slice(2)); return t? t.name : entityId.slice(2); }
+}
+async function openThread(tk, other){
+  activeThreadKey = tk; activeThreadOther = other;
+  document.querySelectorAll('.thread-item').forEach(e=>e.classList.remove('active'));
+  const msgs = await sGet('msgs:'+tk) || [];
+  const label = await entityLabel(other);
+  const myIds = ['p:'+currentUser.username]; if(currentUser.teamId) myIds.push('t:'+currentUser.teamId);
+  document.getElementById('chatArea').innerHTML = `
+    <div class="chat-window">
+      <div style="padding:12px 16px;border-bottom:1px solid var(--border);font-weight:700;">${esc(label)}</div>
+      <div class="chat-messages" id="chatMessages">
+        ${msgs.map(m=>`<div class="bubble ${myIds.includes(m.from)?'me':'them'}">${esc(m.text)}<span class="ts">${timeAgo(m.ts)}</span></div>`).join('') || '<p class="small-note">No messages yet — say hi!</p>'}
+      </div>
+      <div class="chat-input">
+        <input id="chatInput" placeholder="Type a message..." onkeydown="if(event.key==='Enter') sendChatMessage()">
+        <button class="btn btn-fire btn-sm" onclick="sendChatMessage()">Send</button>
+      </div>
+    </div>`;
+  const cm = document.getElementById('chatMessages'); cm.scrollTop = cm.scrollHeight;
+  // mark as read
+  const reads = await sGet('reads:p:'+currentUser.username, false) || {};
+  reads[tk] = Date.now();
+  await sSet('reads:p:'+currentUser.username, reads, false);
+  await refreshBadges();
+}
+async function sendChatMessage(){
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if(!text) return;
+  const fromId = 'p:'+currentUser.username;
+  const msgs = await sGet('msgs:'+activeThreadKey) || [];
+  msgs.push({ from: fromId, text, ts: Date.now() });
+  await sSet('msgs:'+activeThreadKey, msgs);
+  input.value='';
+  if(activeThreadOther.startsWith('p:')) await pushNotification(activeThreadOther.slice(2), `New message from ${currentUser.ign}.`);
+  else { const team = await sGet('teams:'+activeThreadOther.slice(2)); if(team) await pushNotification(team.owner, `New message to ${team.name} from ${currentUser.ign}.`); }
+  openThread(activeThreadKey, activeThreadOther);
+}
+
+/* ============================= NOTIFICATIONS ============================= */
+async function pushNotification(username, text){
+  const list = await sGet('notifications:'+username) || [];
+  list.push({ text, ts: Date.now(), read:false });
+  await sSet('notifications:'+username, list);
+}
+routes.notifications = async ()=>{
+  if(!currentUser) return go('login');
+  const app = document.getElementById('app');
+  const list = (await sGet('notifications:'+currentUser.username) || []).slice().reverse();
+  app.innerHTML = `
+  <div class="view">
+    <div class="section-head"><div><span class="hud-label">Radar</span><h2>Notifications</h2></div>
+      ${list.length? `<button class="btn btn-ghost btn-sm" onclick="markAllRead()">Mark all read</button>`:''}</div>
+    <div class="hud-panel" style="padding:0;">
+      ${list.length? list.map(n=>`<div class="notif-item ${n.read?'':'unread'}"><div class="notif-dot ${n.read?'read':''}"></div><div><div class="notif-text">${esc(n.text)}</div><div class="notif-time">${timeAgo(n.ts)}</div></div></div>`).join('')
+        : '<div class="empty"><b>No notifications</b>Join requests, messages, and team updates will show up here.</div>'}
+    </div>
+  </div>`;
+  // mark as read after showing
+  if(list.some(n=>!n.read)){
+    const raw = await sGet('notifications:'+currentUser.username) || [];
+    raw.forEach(n=>n.read=true);
+    await sSet('notifications:'+currentUser.username, raw);
+    unreadNotifCount = 0; renderNav();
+  }
+};
+async function markAllRead(){
+  const raw = await sGet('notifications:'+currentUser.username) || [];
+  raw.forEach(n=>n.read=true);
+  await sSet('notifications:'+currentUser.username, raw);
+  unreadNotifCount=0; renderNav(); go('notifications');
+}
+
+
+/* ============================================================================
+   WORLD CHAT — fully independent module. Does not read/modify any Diamond
+   Topup / Zyrtec Topup data, routes, or storage keys. Uses its own "wc:*"
+   storage namespace and the site's existing player accounts for auth.
+   ============================================================================ */
+
+/* ---------- CONFIG ---------- */
+const WC_ADMIN_USERNAMES = ['admin']; // usernames with access to the Moderation panel
+const WC_DEFAULT_BANNED_WORDS = ['idiot','stupid','dumb','shutup','shut up','loser','trash talk','noob trash','hate you','kill yourself','moron'];
+const WC_VIOLATION_THRESHOLD = 3;     // violations before an automatic temp ban
+const WC_BAN_MS = 60*60*1000;         // 1 hour
+const WC_MSG_LIMIT = 120;             // messages kept in the public feed
+const WC_MAX_PHOTO_MB = 4;
+const WC_EMOJIS = ['😀','😂','😍','😎','🔥','👍','👎','🙏','🎉','😢','😡','😱','🤔','👀','💪','🏆','🎮','💎','❤️','😴','🤝','👏','😅','🙌','😇','🥳','😭','🤯','👌','✨','💯','🚀'];
+
+/* ---------- STATE ---------- */
+let wcGlobalInterval = null;
+let wcLastCallReqTs = 0;
+let wcIncomingReq = null;
+let wcCallState = null;
+let wcBannedWordsCache = null;
+let wcBlockedCache = [];
+let wcFeedPollTimer = null;
+let wcReplyTarget = null;
+let wcPendingPhoto = null;
+let wcPhotoCache = {};
+let wcMsgIndex = {};
+let wcAdminTab = 'reports';
+
+/* ---------- GLOBAL PRESENCE + INCOMING CALL LISTENER (runs site-wide while logged in) ---------- */
+function startWcGlobalListener(){
+  if(wcGlobalInterval) return;
+  wcHeartbeat();
+  wcGlobalInterval = setInterval(wcHeartbeat, 20000);
+}
+function stopWcGlobalListener(){
+  if(wcGlobalInterval){ clearInterval(wcGlobalInterval); wcGlobalInterval = null; }
+  if(currentUser) sSet('wc:presence:'+currentUser.username, {online:false, ts:Date.now()}, true);
+}
+async function wcHeartbeat(){
+  if(!currentUser) return;
+  await sSet('wc:presence:'+currentUser.username, {online:true, ts:Date.now()}, true);
+  if(!wcCallState){
+    const req = await sGet('wc:callreq:'+currentUser.username, true);
+    if(req && req.status==='ringing' && req.ts>wcLastCallReqTs && req.from!==currentUser.username){
+      wcLastCallReqTs = req.ts;
+      wcIncomingReq = req;
+      wcShowIncomingCall(req);
+    }
+  }
+}
+function wcShowIncomingCall(req){
+  document.getElementById('wcCallRoot').innerHTML = `
+   <div class="wc-call-overlay">
+     <img class="wc-call-avatar" src="${req.fromPhoto || avatarDataUri(req.fromIgn)}">
+     <div class="wc-call-name">${esc(req.fromIgn)}</div>
+     <div class="wc-call-status">Incoming ${req.type==='video'?'video':'voice'} call…</div>
+     <div class="wc-call-controls">
+       <button class="wc-call-btn end" onclick="wcDeclineCall()">✕</button>
+       <button class="wc-call-btn" style="background:#33E28B;color:#04150c" onclick="wcAcceptCall()">✓</button>
+     </div>
+   </div>`;
+}
+
+/* ---------- MODERATION ---------- */
+async function wcCheckBanned(username){
+  const perma = await sGet('wc:permaban:'+username, true);
+  const mod = await sGet('wc:mod:'+username, true);
+  const bannedUntil = mod ? (mod.bannedUntil||0) : 0;
+  return { banned: !!perma || bannedUntil>Date.now(), until: bannedUntil, permaban: !!perma };
+}
+async function wcGetBannedWords(){
+  if(wcBannedWordsCache) return wcBannedWordsCache;
+  const w = await sGet('wc:bannedwords', true);
+  wcBannedWordsCache = (w && w.length) ? w : WC_DEFAULT_BANNED_WORDS;
+  return wcBannedWordsCache;
+}
+function wcTextViolates(text, words){
+  const lower = text.toLowerCase();
+  return words.some(w => w && lower.includes(w.toLowerCase()));
+}
+async function wcRegisterViolation(snippet){
+  const key = 'wc:mod:'+currentUser.username;
+  const mod = await sGet(key, true) || {violations:0, totalViolations:0, bannedUntil:0, history:[]};
+  mod.violations = (mod.violations||0)+1;
+  mod.totalViolations = (mod.totalViolations||0)+1;
+  mod.history = mod.history||[];
+  mod.history.push({ts:Date.now(), snippet: snippet.slice(0,80)});
+  if(mod.history.length>25) mod.history = mod.history.slice(-25);
+  let justBanned = false;
+  if(mod.violations>=WC_VIOLATION_THRESHOLD){ mod.bannedUntil = Date.now()+WC_BAN_MS; mod.violations = 0; justBanned = true; }
+  await sSet(key, mod, true);
+  return justBanned;
+}
+
+/* ---------- ROUTE: WORLD CHAT PAGE ---------- */
+routes.worldchat = async ()=>{
+  const app = document.getElementById('app');
+  if(!currentUser){
+    app.innerHTML = `<div class="view" style="max-width:520px;margin:60px auto;text-align:center;">
+      <div class="hud-panel">
+        <div class="hud-label">🌍 World Chat</div>
+        <h2 style="margin:10px 0;">Log in to join the conversation</h2>
+        <p class="small-note" style="margin-bottom:18px;">Create a free account to chat, share photos, and voice/video call other players in the community.</p>
+        <div style="display:flex;gap:10px;justify-content:center;">
+          <button class="btn btn-fire" onclick="go('signup')">Sign up for free</button>
+          <button class="btn btn-ghost" onclick="go('login')">Log in</button>
+        </div>
+      </div>
+    </div>`;
+    return;
+  }
+  const ban = await wcCheckBanned(currentUser.username);
+  if(ban.banned){
+    app.innerHTML = `<div class="view" style="max-width:520px;margin:60px auto;text-align:center;">
+      <div class="hud-panel">
+        <div class="hud-label">🌍 World Chat</div>
+        <h2 style="margin:10px 0;">⛔ Access Restricted</h2>
+        <div class="wc-ban-banner">${ban.permaban ? 'Your World Chat access has been permanently suspended by moderation. Contact support if you believe this is a mistake.' : 'You are temporarily banned from World Chat for violating community guidelines.<br><b id="wcBanCountdown"></b>'}</div>
+      </div>
+    </div>`;
+    if(!ban.permaban){
+      const until = ban.until;
+      const tick = ()=>{
+        const el = document.getElementById('wcBanCountdown');
+        if(!el) return;
+        const left = until - Date.now();
+        if(left<=0){ el.textContent = 'Ban expired — reload the page to continue.'; return; }
+        el.textContent = 'Time remaining: '+Math.floor(left/60000)+'m '+Math.floor((left%60000)/1000)+'s';
+        setTimeout(tick, 1000);
+      };
+      tick();
+    }
+    return;
+  }
+  await sSet('wc:presence:'+currentUser.username, {online:true, ts:Date.now()}, true);
+  wcBlockedCache = await sGet('wc:blocks:'+currentUser.username, true) || [];
+  app.innerHTML = `
+  <div class="view">
+    <div class="section-head"><div><span class="hud-label">Community</span><h2>🌍 World Chat</h2></div></div>
+    <div class="wc-warn-banner">Be respectful — abusive language is auto-filtered and repeat violations lead to a temporary 1-hour ban. Use Report / Block for anything that crosses the line.</div>
+    <div class="wc-shell">
+      <div class="wc-side">
+        <div class="wc-side-head"><input id="wcUserSearch" placeholder="🔎 Search users…" oninput="wcRenderSidebar()"></div>
+        <div class="wc-userlist" id="wcUserList"><div class="empty">Loading…</div></div>
+      </div>
+      <div class="wc-main">
+        <div class="wc-main-head"><h3>Public Room</h3><span class="small-note" id="wcOnlineCount"></span></div>
+        <div class="wc-feed" id="wcFeed"><div class="empty">Loading messages…</div></div>
+        <div class="wc-compose">
+          <div id="wcReplyBar"></div>
+          <div class="wc-compose-row" style="position:relative;">
+            <button class="wc-icon-btn" onclick="wcToggleEmoji()" title="Emoji">😊</button>
+            <div id="wcEmojiPop"></div>
+            <button class="wc-icon-btn" onclick="document.getElementById('wcPhotoInput').click()" title="Send photo">📷</button>
+            <input type="file" id="wcPhotoInput" accept="image/jpeg,image/jpg,image/png,image/webp" style="display:none" onchange="wcOnPhotoSelected(event)">
+            <textarea id="wcTextInput" placeholder="Message the world…" onkeydown="wcComposeKey(event)"></textarea>
+            <button class="wc-icon-btn" onclick="wcSendText()" title="Send">➤</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+  wcRenderSidebar();
+  wcStartFeedPolling();
+};
+
+function wcComposeKey(e){ if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); wcSendText(); } }
+function wcToggleEmoji(){
+  const pop = document.getElementById('wcEmojiPop');
+  if(pop.classList.contains('wc-emoji-pop')){ pop.className=''; pop.innerHTML=''; return; }
+  pop.className = 'wc-emoji-pop';
+  pop.innerHTML = WC_EMOJIS.map(e=>`<span onclick="wcInsertEmoji('${e}')">${e}</span>`).join('');
+}
+function wcInsertEmoji(e){ const ta=document.getElementById('wcTextInput'); ta.value+=e; wcToggleEmoji(); ta.focus(); }
+
+/* ---------- SIDEBAR / USERS / PROFILE / REPORT / BLOCK ---------- */
+async function wcRenderSidebar(){
+  const list = document.getElementById('wcUserList');
+  if(!list) return;
+  const q = (document.getElementById('wcUserSearch')?.value || '').toLowerCase();
+  const keys = await sList('players:', true);
+  let rows = [], onlineCount = 0;
+  for(const key of keys.slice(0,80)){
+    const uname = key.replace('players:','');
+    if(uname===currentUser.username) continue;
+    const p = await sGet(key, true);
+    if(!p) continue;
+    if(q && !(p.ign||'').toLowerCase().includes(q) && !uname.includes(q)) continue;
+    const presence = await sGet('wc:presence:'+uname, true);
+    const online = !!(presence && presence.online && (Date.now()-presence.ts<45000));
+    if(online) onlineCount++;
+    rows.push({uname, p, online});
+  }
+  rows.sort((a,b)=> (b.online - a.online) || a.uname.localeCompare(b.uname));
+  const cnt = document.getElementById('wcOnlineCount'); if(cnt) cnt.textContent = onlineCount+' online';
+  list.innerHTML = rows.length ? rows.map(r=>`
+    <div class="wc-user-row" onclick="wcOpenProfile('${esc(r.uname)}')">
+      <img src="${r.p.photo || avatarDataUri(r.p.ign)}" onerror="this.src=avatarDataUri('${esc(r.p.ign)}')">
+      <div class="wc-user-meta"><b>${esc(r.p.ign)}</b><span>@${esc(r.uname)}</span></div>
+      <div class="wc-dot ${r.online?'online':''}"></div>
+    </div>`).join('') : '<div class="empty">No users found.</div>';
+}
+
+async function wcOpenProfile(uname){
+  const p = await sGet('players:'+uname, true);
+  if(!p) return;
+  const presence = await sGet('wc:presence:'+uname, true);
+  const online = !!(presence && presence.online && (Date.now()-presence.ts<45000));
+  const blocked = wcBlockedCache.includes(uname);
+  openModal(`
+    <div class="wc-profile-pop">
+      <img src="${p.photo || avatarDataUri(p.ign)}" onerror="this.src=avatarDataUri('${esc(p.ign)}')">
+      <h4>${esc(p.ign)}</h4>
+      <span class="small-note">@${esc(uname)} · ${online?'🟢 Online':'⚪ Offline'}</span>
+      <div class="wc-pp-actions">
+        ${!blocked ? `
+        <button class="btn btn-fire btn-sm" onclick="closeModal();wcStartCall('${esc(uname)}','voice')">📞 Voice Call</button>
+        <button class="btn btn-fire btn-sm" onclick="closeModal();wcStartCall('${esc(uname)}','video')">🎥 Video Call</button>` : ''}
+        <button class="btn btn-ghost btn-sm" onclick="wcOpenReportUser('${esc(uname)}')">🚩 Report</button>
+        <button class="btn btn-ghost btn-sm" onclick="wcToggleBlock('${esc(uname)}')">${blocked?'✅ Unblock':'⛔ Block'}</button>
+      </div>
+    </div>`);
+}
+
+async function wcToggleBlock(uname){
+  const idx = wcBlockedCache.indexOf(uname);
+  if(idx>-1) wcBlockedCache.splice(idx,1); else wcBlockedCache.push(uname);
+  await sSet('wc:blocks:'+currentUser.username, wcBlockedCache, true);
+  toast(idx>-1 ? 'User unblocked' : 'User blocked');
+  closeModal();
+  wcRenderSidebar();
+  const arr = await sGet('wc:messages', true) || [];
+  wcRenderFeed(arr, true);
+}
+
+function wcOpenReportUser(uname){
+  openModal(`
+   <h3 style="margin-bottom:12px;">Report @${esc(uname)}</h3>
+   <div class="field"><label>Reason</label>
+     <select id="wcReportReason">
+       <option>Abusive language</option><option>Harassment</option><option>Spam</option>
+       <option>Inappropriate images</option><option>Threatening behavior</option><option>Other</option>
+     </select>
+   </div>
+   <div class="field"><label>Details (optional)</label><textarea id="wcReportDetails"></textarea></div>
+   <button class="btn btn-fire" style="width:100%" onclick="wcSubmitReport('user','${esc(uname)}',null)">Submit Report</button>`);
+}
+function wcOpenReportMessage(id){
+  const m = wcMsgIndex[id];
+  if(!m) return;
+  openModal(`
+   <h3 style="margin-bottom:12px;">Report Message</h3>
+   <div class="field"><label>Reason</label>
+     <select id="wcReportReason">
+       <option>Abusive language</option><option>Harassment</option><option>Spam</option>
+       <option>Inappropriate images</option><option>Threatening behavior</option><option>Other</option>
+     </select>
+   </div>
+   <div class="field"><label>Details (optional)</label><textarea id="wcReportDetails"></textarea></div>
+   <button class="btn btn-fire" style="width:100%" onclick="wcSubmitReport('message','${esc(m.from)}','${esc(id)}')">Submit Report</button>`);
+}
+async function wcSubmitReport(type, targetUser, msgId){
+  const reason = document.getElementById('wcReportReason').value;
+  const details = document.getElementById('wcReportDetails').value.trim();
+  const list = await sGet('wc:reports', true) || [];
+  list.push({ id: uid('rep'), type, targetUser, msgId, reporter: currentUser.username,
+    reason: reason + (details ? (' — '+details) : ''), ts: Date.now(), status:'open' });
+  await sSet('wc:reports', list, true);
+  closeModal();
+  toast('Report submitted. Our moderators will review it.');
+}
+
+/* ---------- TEXT / PHOTO MESSAGES ---------- */
+async function wcSendText(){
+  const ta = document.getElementById('wcTextInput');
+  const text = ta.value.trim();
+  if(!text) return;
+  const ban = await wcCheckBanned(currentUser.username);
+  if(ban.banned) return go('worldchat');
+  const words = await wcGetBannedWords();
+  if(wcTextViolates(text, words)){
+    ta.value = '';
+    const justBanned = await wcRegisterViolation(text);
+    toast('Please use respectful language. Repeated abusive language may result in a temporary ban.');
+    if(justBanned){ toast('You have been temporarily banned from World Chat for 1 hour.'); return go('worldchat'); }
+    return;
+  }
+  const msg = {
+    id: uid('wcm'), from: currentUser.username, fromIgn: currentUser.ign, fromPhoto: currentUser.photo||'',
+    type: 'text', text,
+    replyTo: wcReplyTarget ? {id: wcReplyTarget.id, fromIgn: wcReplyTarget.fromIgn, snippet: (wcReplyTarget.text||'📷 Photo').slice(0,60)} : null,
+    ts: Date.now(), deleted: false
+  };
+  const arr = await sGet('wc:messages', true) || [];
+  arr.push(msg);
+  while(arr.length>WC_MSG_LIMIT) arr.shift();
+  await sSet('wc:messages', arr, true);
+  ta.value = ''; wcReplyTarget = null; wcRenderReplyBar();
+  wcRenderFeed(arr, true);
+}
+function wcReplyToMessage(id){
+  const m = wcMsgIndex[id];
+  if(!m) return;
+  wcReplyTarget = {id, fromIgn: m.fromIgn, text: m.type==='photo' ? '📷 Photo' : m.text};
+  wcRenderReplyBar();
+  document.getElementById('wcTextInput').focus();
+}
+function wcCancelReply(){ wcReplyTarget = null; wcRenderReplyBar(); }
+function wcRenderReplyBar(){
+  const bar = document.getElementById('wcReplyBar');
+  if(!bar) return;
+  bar.innerHTML = wcReplyTarget ? `<div class="wc-reply-preview"><span>Replying to <b>${esc(wcReplyTarget.fromIgn)}</b>: ${esc((wcReplyTarget.text||'').slice(0,60))}</span><span style="cursor:pointer" onclick="wcCancelReply()">✕</span></div>` : '';
+}
+async function wcDeleteMessage(id){
+  const arr = await sGet('wc:messages', true) || [];
+  const m = arr.find(x=>x.id===id);
+  if(!m || m.from!==currentUser.username) return;
+  m.deleted = true; m.text = '';
+  await sSet('wc:messages', arr, true);
+  wcRenderFeed(arr, true);
+}
+
+function wcOnPhotoSelected(e){
+  const file = e.target.files[0];
+  e.target.value = '';
+  if(!file) return;
+  const okTypes = ['image/jpeg','image/jpg','image/png','image/webp'];
+  if(!okTypes.includes(file.type)) return toast('Only JPG, PNG, and WEBP images are allowed.');
+  if(file.size > WC_MAX_PHOTO_MB*1024*1024) return toast('Image too large — max '+WC_MAX_PHOTO_MB+'MB.');
+  const reader = new FileReader();
+  reader.onload = ()=>{
+    const img = new Image();
+    img.onload = ()=>{
+      const maxW = 1000;
+      const scale = Math.min(1, maxW/img.width);
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(img.width*scale); canvas.height = Math.round(img.height*scale);
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img,0,0,canvas.width,canvas.height);
+      wcOpenPhotoPreview(canvas.toDataURL('image/jpeg', 0.72));
+    };
+    img.onerror = ()=> toast('Could not read image file.');
+    img.src = reader.result;
+  };
+  reader.onerror = ()=> toast('Could not read image file.');
+  reader.readAsDataURL(file);
+}
+function wcOpenPhotoPreview(dataUrl){
+  wcPendingPhoto = dataUrl;
+  openModal(`
+    <h3 style="margin-bottom:10px;">Send Photo</h3>
+    <img src="${dataUrl}" style="width:100%;border-radius:8px;margin-bottom:14px;">
+    <div style="display:flex;gap:10px;">
+      <button class="btn btn-ghost" style="flex:1" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-fire" style="flex:1" onclick="wcSendPhoto()">Send</button>
+    </div>`);
+}
+async function wcSendPhoto(){
+  const ban = await wcCheckBanned(currentUser.username);
+  if(ban.banned){ closeModal(); return go('worldchat'); }
+  if(!wcPendingPhoto) return;
+  const id = uid('wcm');
+  await sSet('wc:photo:'+id, wcPendingPhoto, true);
+  const msg = { id, from: currentUser.username, fromIgn: currentUser.ign, fromPhoto: currentUser.photo||'',
+    type:'photo', photoKey:'wc:photo:'+id, replyTo:null, ts:Date.now(), deleted:false };
+  const arr = await sGet('wc:messages', true) || [];
+  arr.push(msg);
+  while(arr.length>WC_MSG_LIMIT) arr.shift();
+  await sSet('wc:messages', arr, true);
+  wcPendingPhoto = null;
+  closeModal();
+  wcRenderFeed(arr, true);
+}
+
+/* ---------- FEED RENDERING + NEAR-REAL-TIME POLLING ---------- */
+async function wcStartFeedPolling(){
+  if(wcFeedPollTimer) clearInterval(wcFeedPollTimer);
+  const tick = async ()=>{
+    if(!document.getElementById('wcFeed')){ clearInterval(wcFeedPollTimer); wcFeedPollTimer=null; return; }
+    const arr = await sGet('wc:messages', true) || [];
+    wcRenderFeed(arr);
+  };
+  wcFeedPollTimer = setInterval(tick, 3000);
+  const arr = await sGet('wc:messages', true) || [];
+  wcRenderFeed(arr, true);
+}
+
+function wcRenderFeed(arr, forceScroll){
+  const feedEl = document.getElementById('wcFeed');
+  if(!feedEl) return;
+  const sig = JSON.stringify(arr.map(m=>m.id+':'+m.deleted));
+  if(feedEl.dataset.sig===sig && !forceScroll) return;
+  feedEl.dataset.sig = sig;
+  const nearBottom = feedEl.scrollTop + feedEl.clientHeight >= feedEl.scrollHeight-60;
+  wcMsgIndex = {};
+  const visible = arr.filter(m => !wcBlockedCache.includes(m.from));
+  feedEl.innerHTML = visible.length ? visible.map(m=>{
+    wcMsgIndex[m.id] = m;
+    const isMe = m.from===currentUser.username;
+    const avatar = m.fromPhoto || avatarDataUri(m.fromIgn);
+    const time = new Date(m.ts).toLocaleString();
+    const replyHtml = m.replyTo ? `<div class="wc-reply">↩ ${esc(m.replyTo.fromIgn)}: ${esc(m.replyTo.snippet)}</div>` : '';
+    let bodyHtml;
+    if(m.deleted) bodyHtml = `<div class="wc-text deleted">Message deleted</div>`;
+    else if(m.type==='photo') bodyHtml = `<img class="wc-photo wc-photo-pending" data-key="${esc(m.photoKey)}" onclick="wcViewPhoto('${esc(m.photoKey)}')" alt="photo">`;
+    else bodyHtml = `<div class="wc-text">${esc(m.text)}</div>`;
+    const actions = m.deleted ? '' : `<div class="wc-actions">
+        ${!isMe?`<span onclick="wcReplyToMessage('${esc(m.id)}')">Reply</span>`:''}
+        ${isMe?`<span onclick="wcDeleteMessage('${esc(m.id)}')">Delete</span>`:`<span onclick="wcOpenReportMessage('${esc(m.id)}')">Report</span>`}
+      </div>`;
+    return `<div class="wc-msg ${isMe?'me':''}">
+      <img class="wc-av" src="${avatar}" onerror="this.src=avatarDataUri('${esc(m.fromIgn)}')">
+      <div class="wc-bubble">
+        <div class="wc-uname">${esc(m.fromIgn)}</div>
+        ${replyHtml}${bodyHtml}
+        <div class="wc-time">${time}</div>
+        ${actions}
+      </div>
+    </div>`;
+  }).join('') : '<div class="empty"><b>No messages yet</b>Say hello to the community!</div>';
+  if(forceScroll || nearBottom) feedEl.scrollTop = feedEl.scrollHeight;
+  wcLoadPendingPhotos();
+}
+async function wcLoadPendingPhotos(){
+  const imgs = document.querySelectorAll('.wc-photo-pending');
+  for(const img of imgs){
+    const key = img.dataset.key;
+    if(wcPhotoCache[key]){ img.src = wcPhotoCache[key]; img.classList.remove('wc-photo-pending'); continue; }
+    const data = await sGet(key, true);
+    if(data){ wcPhotoCache[key] = data; img.src = data; }
+    img.classList.remove('wc-photo-pending');
+  }
+}
+function wcViewPhoto(key){
+  const data = wcPhotoCache[key];
+  if(!data) return;
+  openModal(`<img src="${data}" style="width:100%;border-radius:8px;">`);
+}
+
+/* ---------- VOICE / VIDEO CALLS (WebRTC, storage-relayed signaling) ---------- */
+async function wcStartCall(targetUsername, type){
+  if(!currentUser) return;
+  if(targetUsername===currentUser.username) return toast("You can't call yourself.");
+  const ban = await wcCheckBanned(currentUser.username);
+  if(ban.banned) return toast('You are temporarily restricted from World Chat features.');
+  if(wcBlockedCache.includes(targetUsername)) return toast('Unblock this user first to call them.');
+  const theirBlocks = await sGet('wc:blocks:'+targetUsername, true) || [];
+  if(theirBlocks.includes(currentUser.username)) return toast('You cannot call this user.');
+  if(wcCallState) return toast('You are already in a call.');
+  let stream;
+  try{ stream = await navigator.mediaDevices.getUserMedia({audio:true, video: type==='video'}); }
+  catch(e){ return toast('Camera/microphone permission denied.'); }
+  const callId = uid('call');
+  const pc = new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});
+  wcCallState = { callId, role:'caller', targetUsername, type, pc, localStream: stream, remoteStream: new MediaStream(),
+    candKey:'wc:cand:'+callId+':caller', theirCandKey:'wc:cand:'+callId+':callee', lastCandIdx:0, status:'calling', timers:{} };
+  stream.getTracks().forEach(t=>pc.addTrack(t, stream));
+  pc.ontrack = (e)=>{ e.streams[0].getTracks().forEach(t=>wcCallState.remoteStream.addTrack(t)); wcUpdateCallMedia(); };
+  const localCands = [];
+  pc.onicecandidate = (e)=>{ if(e.candidate){ localCands.push(e.candidate.toJSON()); sSet(wcCallState.candKey, localCands, true); } };
+  const offer = await pc.createOffer();
+  await pc.setLocalDescription(offer);
+  await sSet('wc:callreq:'+targetUsername, { callId, from: currentUser.username, fromIgn: currentUser.ign,
+    fromPhoto: currentUser.photo||'', type, sdp: offer, ts: Date.now(), status:'ringing' }, true);
+  wcRenderCallUI();
+  wcCallState.timers.answerPoll = setInterval(wcPollAnswer, 1500);
+  wcCallState.timers.timeout = setTimeout(()=>{
+    if(wcCallState && wcCallState.callId===callId && wcCallState.status!=='connected'){ toast('No answer.'); wcEndCall(); }
+  }, 35000);
+}
+async function wcPollAnswer(){
+  if(!wcCallState || wcCallState.role!=='caller') return;
+  const ans = await sGet('wc:callanswer:'+wcCallState.callId, true);
+  if(!ans) return;
+  if(ans.status==='declined'){ toast('Call declined.'); return wcEndCall(true); }
+  if(ans.status==='accepted' && !wcCallState.remoteSet){
+    wcCallState.remoteSet = true;
+    await wcCallState.pc.setRemoteDescription(new RTCSessionDescription(ans.sdp));
+    wcCallState.status = 'connected';
+    wcRenderCallUI();
+    clearInterval(wcCallState.timers.answerPoll);
+    clearTimeout(wcCallState.timers.timeout);
+    wcCallState.timers.candPoll = setInterval(wcPollRemoteCandidates, 1500);
+    wcCallState.timers.endPoll = setInterval(wcPollCallEnd, 2000);
+  }
+}
+async function wcAcceptCall(){
+  const req = wcIncomingReq;
+  if(!req) return;
+  document.getElementById('wcCallRoot').innerHTML = '';
+  let stream;
+  try{ stream = await navigator.mediaDevices.getUserMedia({audio:true, video: req.type==='video'}); }
+  catch(e){ toast('Camera/microphone permission denied.'); await sSet('wc:callanswer:'+req.callId, {status:'declined', ts:Date.now()}, true); wcIncomingReq=null; return; }
+  const pc = new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});
+  wcCallState = { callId: req.callId, role:'callee', targetUsername: req.from, type: req.type, pc, localStream: stream, remoteStream: new MediaStream(),
+    candKey:'wc:cand:'+req.callId+':callee', theirCandKey:'wc:cand:'+req.callId+':caller', lastCandIdx:0, status:'connected', timers:{} };
+  stream.getTracks().forEach(t=>pc.addTrack(t, stream));
+  pc.ontrack = (e)=>{ e.streams[0].getTracks().forEach(t=>wcCallState.remoteStream.addTrack(t)); wcUpdateCallMedia(); };
+  const localCands = [];
+  pc.onicecandidate = (e)=>{ if(e.candidate){ localCands.push(e.candidate.toJSON()); sSet(wcCallState.candKey, localCands, true); } };
+  await pc.setRemoteDescription(new RTCSessionDescription(req.sdp));
+  const answer = await pc.createAnswer();
+  await pc.setLocalDescription(answer);
+  await sSet('wc:callanswer:'+req.callId, {status:'accepted', sdp: answer, ts: Date.now()}, true);
+  wcRenderCallUI();
+  wcCallState.timers.candPoll = setInterval(wcPollRemoteCandidates, 1500);
+  wcCallState.timers.endPoll = setInterval(wcPollCallEnd, 2000);
+  wcIncomingReq = null;
+}
+async function wcDeclineCall(){
+  const req = wcIncomingReq;
+  if(req) await sSet('wc:callanswer:'+req.callId, {status:'declined', ts: Date.now()}, true);
+  document.getElementById('wcCallRoot').innerHTML = '';
+  wcIncomingReq = null;
+}
+async function wcPollRemoteCandidates(){
+  if(!wcCallState) return;
+  const arr = await sGet(wcCallState.theirCandKey, true) || [];
+  for(let i=wcCallState.lastCandIdx; i<arr.length; i++){
+    try{ await wcCallState.pc.addIceCandidate(new RTCIceCandidate(arr[i])); }catch(e){}
+  }
+  wcCallState.lastCandIdx = arr.length;
+}
+async function wcPollCallEnd(){
+  if(!wcCallState) return;
+  const end = await sGet('wc:callend:'+wcCallState.callId, true);
+  if(end){ toast('Call ended.'); wcEndCall(true); }
+}
+function wcRenderCallUI(){
+  if(!wcCallState) return;
+  const isVideo = wcCallState.type==='video';
+  document.getElementById('wcCallRoot').innerHTML = `
+  <div class="wc-call-overlay">
+    ${isVideo ? `
+    <div class="wc-call-videos">
+      <video class="remote" id="wcRemoteVideo" autoplay playsinline></video>
+      <video class="local" id="wcLocalVideo" autoplay playsinline muted></video>
+    </div>` : `<img class="wc-call-avatar" src="${avatarDataUri(wcCallState.targetUsername)}"><audio id="wcRemoteAudio" autoplay></audio>`}
+    <div class="wc-call-name">${esc(wcCallState.targetUsername)}</div>
+    <div class="wc-call-status" id="wcCallStatusText">${wcCallState.status==='connected'?'Connected':'Calling…'}</div>
+    <div class="wc-call-controls">
+      <button class="wc-call-btn" id="wcMicBtn" onclick="wcToggleMic()">🎙️</button>
+      ${isVideo?`<button class="wc-call-btn" id="wcCamBtn" onclick="wcToggleCam()">📷</button>`:''}
+      <button class="wc-call-btn end" onclick="wcEndCall()">✕</button>
+    </div>
+  </div>`;
+  wcUpdateCallMedia();
+}
+function wcUpdateCallMedia(){
+  if(!wcCallState) return;
+  const lv = document.getElementById('wcLocalVideo'); if(lv) lv.srcObject = wcCallState.localStream;
+  const rv = document.getElementById('wcRemoteVideo'); if(rv) rv.srcObject = wcCallState.remoteStream;
+  const ra = document.getElementById('wcRemoteAudio'); if(ra) ra.srcObject = wcCallState.remoteStream;
+  const st = document.getElementById('wcCallStatusText'); if(st) st.textContent = wcCallState.status==='connected' ? 'Connected' : 'Calling…';
+}
+function wcToggleMic(){
+  if(!wcCallState) return;
+  const t = wcCallState.localStream.getAudioTracks()[0];
+  if(t){ t.enabled = !t.enabled; document.getElementById('wcMicBtn')?.classList.toggle('active-off', !t.enabled); }
+}
+function wcToggleCam(){
+  if(!wcCallState) return;
+  const t = wcCallState.localStream.getVideoTracks()[0];
+  if(t){ t.enabled = !t.enabled; document.getElementById('wcCamBtn')?.classList.toggle('active-off', !t.enabled); }
+}
+function wcEndCall(remote){
+  if(!wcCallState) return;
+  if(!remote) sSet('wc:callend:'+wcCallState.callId, {ts: Date.now()}, true);
+  Object.values(wcCallState.timers).forEach(t=>{ clearInterval(t); clearTimeout(t); });
+  try{ wcCallState.pc.close(); }catch(e){}
+  try{ wcCallState.localStream.getTracks().forEach(t=>t.stop()); }catch(e){}
+  wcCallState = null;
+  document.getElementById('wcCallRoot').innerHTML = '';
+}
+
+/* ---------- ADMIN: WORLD CHAT MODERATION PANEL ---------- */
+function wcAdminTabsHtml(){
+  return `<div class="wc-tabs">
+    <div class="wc-tab ${wcAdminTab==='reports'?'active':''}" onclick="wcSetAdminTab('reports')">Reports</div>
+    <div class="wc-tab ${wcAdminTab==='violations'?'active':''}" onclick="wcSetAdminTab('violations')">Violations & Bans</div>
+    <div class="wc-tab ${wcAdminTab==='words'?'active':''}" onclick="wcSetAdminTab('words')">Banned Words</div>
+  </div>`;
+}
+function wcSetAdminTab(t){ wcAdminTab = t; go('wcadmin'); }
+routes.wcadmin = async ()=>{
+  if(!currentUser || !WC_ADMIN_USERNAMES.includes(currentUser.username)){ toast('Admin access only'); return go('dashboard'); }
+  if(wcAdminTab==='reports') await wcRenderAdminReports();
+  else if(wcAdminTab==='violations') await wcRenderAdminViolations();
+  else await wcRenderAdminWords();
+};
+async function wcRenderAdminReports(){
+  const app = document.getElementById('app');
+  const reports = (await sGet('wc:reports', true) || []).slice().reverse();
+  app.innerHTML = `<div class="view">
+    <div class="section-head"><div><span class="hud-label">World Chat Moderation</span><h2>Reports</h2></div></div>
+    ${wcAdminTabsHtml()}
+    <div class="hud-panel" style="padding:0;overflow-x:auto;">
+    <table class="wc-admin-table"><thead><tr><th>Type</th><th>Target</th><th>Reporter</th><th>Reason</th><th>When</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+    ${reports.length ? reports.map(r=>`<tr>
+      <td>${esc(r.type)}</td><td>@${esc(r.targetUser||'')}</td><td>@${esc(r.reporter)}</td><td>${esc(r.reason)}</td><td>${timeAgo(r.ts)}</td>
+      <td><span class="wc-tag ${r.status==='open'?'open':'resolved'}">${esc(r.status)}</span></td>
+      <td style="white-space:nowrap;">
+        ${r.status==='open' ? `
+        ${r.type==='message'&&r.msgId?`<button class="btn btn-ghost btn-sm" onclick="wcAdminRemoveMessage('${esc(r.msgId)}','${esc(r.id)}')">Remove Msg</button>`:''}
+        <button class="btn btn-ghost btn-sm" onclick="wcAdminTempBan('${esc(r.targetUser)}','${esc(r.id)}')">Temp Ban</button>
+        <button class="btn btn-ghost btn-sm" onclick="wcAdminPermaBan('${esc(r.targetUser)}','${esc(r.id)}')">Perma Ban</button>
+        <button class="btn btn-ghost btn-sm" onclick="wcAdminDismiss('${esc(r.id)}')">Dismiss</button>` : '—'}
+      </td>
+    </tr>`).join('') : `<tr><td colspan="7" class="empty">No reports yet.</td></tr>`}
+    </tbody></table></div>
+  </div>`;
+}
+async function wcMarkReportResolved(id, status){
+  const arr = await sGet('wc:reports', true) || [];
+  const r = arr.find(x=>x.id===id);
+  if(r) r.status = status || 'resolved';
+  await sSet('wc:reports', arr, true);
+}
+async function wcAdminRemoveMessage(msgId, reportId){
+  const arr = await sGet('wc:messages', true) || [];
+  const m = arr.find(x=>x.id===msgId);
+  if(m){ m.deleted = true; m.text=''; await sSet('wc:messages', arr, true); }
+  if(reportId) await wcMarkReportResolved(reportId, 'resolved');
+  toast('Message removed'); go('wcadmin');
+}
+async function wcAdminTempBan(username, reportId){
+  const key = 'wc:mod:'+username;
+  const mod = await sGet(key, true) || {violations:0, totalViolations:0, bannedUntil:0, history:[]};
+  mod.bannedUntil = Date.now()+WC_BAN_MS;
+  await sSet(key, mod, true);
+  if(reportId) await wcMarkReportResolved(reportId, 'resolved');
+  toast('@'+username+' temporarily banned (1 hour)'); go('wcadmin');
+}
+async function wcAdminPermaBan(username, reportId){
+  await sSet('wc:permaban:'+username, true, true);
+  if(reportId) await wcMarkReportResolved(reportId, 'resolved');
+  toast('@'+username+' permanently banned from World Chat'); go('wcadmin');
+}
+async function wcAdminUnban(username){
+  const key = 'wc:mod:'+username;
+  const mod = await sGet(key, true) || {violations:0, totalViolations:0, bannedUntil:0, history:[]};
+  mod.bannedUntil = 0;
+  await sSet(key, mod, true);
+  await sSet('wc:permaban:'+username, false, true);
+  toast('@'+username+' unbanned'); go('wcadmin');
+}
+async function wcAdminDismiss(reportId){ await wcMarkReportResolved(reportId, 'dismissed'); go('wcadmin'); }
+async function wcRenderAdminViolations(){
+  const app = document.getElementById('app');
+  const keys = await sList('wc:mod:', true);
+  const rows = [];
+  for(const k of keys){
+    const u = k.replace('wc:mod:','');
+    const m = await sGet(k, true);
+    const perma = await sGet('wc:permaban:'+u, true);
+    rows.push({username:u, mod:m, perma: !!perma});
+  }
+  app.innerHTML = `<div class="view">
+   <div class="section-head"><div><span class="hud-label">World Chat Moderation</span><h2>Violations &amp; Bans</h2></div></div>
+   ${wcAdminTabsHtml()}
+   <div class="hud-panel" style="padding:0;overflow-x:auto;">
+   <table class="wc-admin-table"><thead><tr><th>User</th><th>Total Violations</th><th>Ban Status</th><th>Actions</th></tr></thead><tbody>
+   ${rows.length ? rows.map(r=>{
+     const bannedNow = r.mod && r.mod.bannedUntil>Date.now();
+     const statusText = r.perma ? 'Permanently banned' : bannedNow ? ('Temp banned — '+Math.ceil((r.mod.bannedUntil-Date.now())/60000)+'m left') : 'Active';
+     return `<tr><td>@${esc(r.username)}</td><td>${r.mod?(r.mod.totalViolations||0):0}</td><td>${statusText}</td>
+       <td style="white-space:nowrap;">
+       ${!r.perma?`<button class="btn btn-ghost btn-sm" onclick="wcAdminTempBan('${esc(r.username)}')">+1h Ban</button>
+       <button class="btn btn-ghost btn-sm" onclick="wcAdminPermaBan('${esc(r.username)}')">Perma Ban</button>`:''}
+       ${(bannedNow||r.perma)?`<button class="btn btn-ghost btn-sm" onclick="wcAdminUnban('${esc(r.username)}')">Unban</button>`:''}
+       </td></tr>`;
+   }).join('') : `<tr><td colspan="4" class="empty">No violations recorded.</td></tr>`}
+   </tbody></table></div>
+  </div>`;
+}
+async function wcRenderAdminWords(){
+  const words = await sGet('wc:bannedwords', true) || WC_DEFAULT_BANNED_WORDS;
+  const app = document.getElementById('app');
+  app.innerHTML = `<div class="view">
+   <div class="section-head"><div><span class="hud-label">World Chat Moderation</span><h2>Banned Words List</h2></div></div>
+   ${wcAdminTabsHtml()}
+   <div class="hud-panel">
+     <p class="small-note" style="margin-bottom:10px;">One word or phrase per line. Messages containing any of these are auto-blocked and count as a violation.</p>
+     <textarea id="wcWordsArea" style="min-height:220px;">${esc(words.join('\n'))}</textarea>
+     <button class="btn btn-fire" style="margin-top:12px;" onclick="wcSaveBannedWords()">Save List</button>
+   </div>
+  </div>`;
+}
+async function wcSaveBannedWords(){
+  const lines = document.getElementById('wcWordsArea').value.split('\n').map(w=>w.trim().toLowerCase()).filter(Boolean);
+  await sSet('wc:bannedwords', lines, true);
+  wcBannedWordsCache = lines;
+  toast('Banned word list updated');
+}
+
+
+init();
+</script>
+</body>
+</html>
